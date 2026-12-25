@@ -1,0 +1,41 @@
+/* Window buttons: three tea leaves, near ridge to far ridge.
+ * The clickable button stays 24 px; only the leaf inside is painted. */
+windowcontrols { border-spacing: 0; }
+windowcontrols > button.close, windowcontrols > button.minimize, windowcontrols > button.maximize {
+  min-width: 24px; min-height: 24px; padding: 0; margin: 0; background: none; box-shadow: none; }
+windowcontrols > button.close > image, windowcontrols > button.minimize > image, windowcontrols > button.maximize > image {
+  min-width: 14px; min-height: 14px; margin: 5px; padding: 0; -gtk-icon-size: 10px;
+  border-radius: 10px 3px 10px 3px; box-shadow: none; color: transparent; transition: none; }
+windowcontrols > button.close > image { background: var(--nilgiri-leaf-near); }
+windowcontrols > button.minimize > image { background: var(--nilgiri-leaf-mid); }
+windowcontrols > button.maximize > image { background: var(--nilgiri-leaf-far); }
+windowcontrols:backdrop > button.close > image,
+windowcontrols:backdrop > button.minimize > image,
+windowcontrols:backdrop > button.maximize > image { background: var(--nilgiri-leaf-idle); }
+windowcontrols:hover > button.close > image,
+windowcontrols:hover > button.minimize > image,
+windowcontrols:hover > button.maximize > image { color: var(--nilgiri-leaf-glyph); }
+windowcontrols > button.close:hover > image { color: var(--nilgiri-accent-fg); background: var(--nilgiri-destructive-bg); }
+windowcontrols > button.minimize:hover > image,
+windowcontrols > button.maximize:hover > image { color: var(--nilgiri-accent-fg); background: var(--nilgiri-accent-bg); }
+windowcontrols > button.close:active > image,
+windowcontrols > button.minimize:active > image,
+windowcontrols > button.maximize:active > image { filter: brightness(0.82); }
+windowcontrols > button:focus-visible { outline: 2px solid var(--nilgiri-accent-bg); outline-offset: -3px; border-radius: 6px; }
+
+/* Sidebars: the selected row reads as accent, not grey. */
+.navigation-sidebar > row:selected, .navigation-sidebar > row:selected:hover {
+  color: var(--nilgiri-accent-text); background-color: var(--nilgiri-accent-tint); }
+
+/* Windows sit above the desktop: one soft deep shadow, one close to the edge.
+ * Both states use the same extents so windows do not jump when focus moves. */
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-right):not(.tiled-bottom):not(.tiled-left):not(.messagedialog):not(.message) {
+  box-shadow: 0 12px 32px 3px var(--nilgiri-shadow-deep), 0 2px 7px 0 var(--nilgiri-shadow-near), 0 0 0 1px var(--nilgiri-window-edge); }
+window.csd:backdrop:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-right):not(.tiled-bottom):not(.tiled-left):not(.messagedialog):not(.message) {
+  box-shadow: 0 12px 32px 3px transparent, 0 5px 15px 1px var(--nilgiri-shadow-near), 0 0 0 1px var(--nilgiri-window-edge); }
+
+/* Calculator: its panels and keys are fixed greys, so bring them into the palette. */
+.history-view, mathconverter { background-color: var(--nilgiri-inset-bg); }
+.math-buttons .number-button { background-color: var(--nilgiri-key-bg); }
+.math-buttons .number-button:hover { background-color: var(--nilgiri-key-hover); }
+.math-buttons .number-button:active, .math-buttons .number-button.keyboard-activating { background-color: var(--nilgiri-key-active); }

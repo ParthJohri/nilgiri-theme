@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Follow GNOME's Dark Style switch. New apps do this on their own; older GTK 3
+# apps and the top bar need to be told. Does nothing if another theme is in use.
+set -u
+DATA=${XDG_DATA_HOME:-$HOME/.local/share}
+GTK4=${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0
+UI=org.gnome.desktop.interface
+PIDFILE=$DATA/nilgiri/sync.pid
+
+if [ -s "$PIDFILE" ] && grep -qs nilgiri-sync "/proc/$(cat "$PIDFILE")/cmdline"; then exit 0; fi
+echo $$ > "$PIDFILE"
+
+apply() {
+  local mode=light theme=Nilgiri
+  if [ "$(gsettings get $UI color-scheme)" = "'prefer-dark'" ]; then mode=dark theme=Nilgiri-Dark; fi
+  case $(gsettings get $UI gtk-theme) in "'Nilgiri"*) gsettings set $UI gtk-theme "$theme" ;; *) return ;; esac
+  gsettings set org.gnome.shell.extensions.user-theme name "$theme" 2>/dev/null
+  if [ -f "$DATA/nilgiri/gtk-4.14-$mode.css" ]; then cp "$DATA/nilgiri/gtk-4.14-$mode.css" "$GTK4/nilgiri.css"; fi
+}
+
+apply
+while read -r _; do apply; done < <(gsettings monitor $UI color-scheme)

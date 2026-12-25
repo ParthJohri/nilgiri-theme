@@ -1,0 +1,27 @@
+[Icon Theme]
+Name=Nilgiri
+Comment=App tiles and folders for the Nilgiri theme
+Inherits=Yaru-blue,Yaru,Adwaita,hicolor
+Example=folder
+Directories=scalable/apps,scalable/places,scalable/actions
+
+[scalable/apps]
+Context=Applications
+Size=64
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable/places]
+Context=Places
+Size=64
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable/actions]
+Context=Actions
+Size=64
+MinSize=8
+MaxSize=512
+Type=Scalable

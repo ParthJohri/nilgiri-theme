@@ -1,0 +1,47 @@
+/* {{name}} {{version}} - GTK 4 and libadwaita apps before GTK 4.20 (Ubuntu 24.04), {{mode}}
+ * Built from src/ by build.py. install.sh copies this to ~/.config/gtk-4.0/nilgiri.css
+ * and imports it from gtk.css. */
+@define-color accent_bg_color {{accent_bg}};
+@define-color accent_fg_color {{accent_fg}};
+@define-color accent_color {{accent_text}};
+@define-color destructive_bg_color {{destructive_bg}};
+@define-color destructive_fg_color {{accent_fg}};
+@define-color destructive_color {{destructive_text}};
+@define-color error_bg_color {{destructive_bg}};
+@define-color error_fg_color {{accent_fg}};
+@define-color error_color {{destructive_text}};
+@define-color success_bg_color {{success_bg}};
+@define-color success_fg_color {{accent_fg}};
+@define-color success_color {{success_text}};
+@define-color warning_bg_color {{warning_bg}};
+@define-color warning_fg_color {{warning_fg}};
+@define-color warning_color {{warning_text}};
+@define-color window_bg_color {{window_bg}};
+@define-color window_fg_color {{window_fg}};
+@define-color view_bg_color {{view_bg}};
+@define-color view_fg_color {{window_fg}};
+@define-color headerbar_bg_color {{headerbar_bg}};
+@define-color headerbar_fg_color {{window_fg}};
+@define-color headerbar_border_color {{window_fg}};
+@define-color headerbar_backdrop_color {{window_bg}};
+@define-color headerbar_shade_color {{border}};
+@define-color headerbar_darker_shade_color {{border}};
+@define-color sidebar_bg_color {{sidebar_bg}};
+@define-color sidebar_fg_color {{window_fg}};
+@define-color sidebar_backdrop_color {{sidebar_backdrop}};
+@define-color sidebar_shade_color {{border}};
+@define-color secondary_sidebar_bg_color {{sidebar_backdrop}};
+@define-color secondary_sidebar_fg_color {{window_fg}};
+@define-color secondary_sidebar_backdrop_color {{window_bg}};
+@define-color secondary_sidebar_shade_color {{border}};
+@define-color card_bg_color {{card_bg}};
+@define-color card_fg_color {{window_fg}};
+@define-color card_shade_color {{shade}};
+@define-color dialog_bg_color {{dialog_bg}};
+@define-color dialog_fg_color {{window_fg}};
+@define-color popover_bg_color {{popover_bg}};
+@define-color popover_fg_color {{window_fg}};
+@define-color popover_shade_color {{shade}};
+@define-color thumbnail_bg_color {{card_bg}};
+@define-color thumbnail_fg_color {{window_fg}};
+@define-color shade_color {{shade}};

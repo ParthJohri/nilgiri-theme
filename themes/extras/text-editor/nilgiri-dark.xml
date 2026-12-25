@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="nilgiri-dark" name="Nilgiri Dark" version="1.0">
+  <author>Nilgiri theme</author>
+  <description>Matches the Nilgiri desktop theme</description>
+  <metadata>
+    <property name="variant">dark</property>
+    <property name="light-variant">nilgiri</property>
+  </metadata>
+
+  <style name="text"                    foreground="#D8DFEA" background="#161B24"/>
+  <style name="selection"               background="#2F4870"/>
+  <style name="cursor"                  foreground="#9CC3F2"/>
+  <style name="current-line"            background="#1D2430"/>
+  <style name="line-numbers"            foreground="#6C778B" background="#161B24"/>
+  <style name="current-line-number"     foreground="#9CC3F2" background="#1D2430" bold="true"/>
+  <style name="bracket-match"           foreground="#9CC3F2" background="#2F4870" bold="true"/>
+  <style name="search-match"            foreground="#D8DFEA" background="#6E5518"/>
+  <style name="background-pattern"      background="#1D2430"/>
+  <style name="draw-spaces"             foreground="#6C778B"/>
+  <style name="right-margin"            foreground="#6C778B" background="#6C778B"/>
+
+  <style name="def:comment"             foreground="#8C97AB" italic="true"/>
+  <style name="def:string"              foreground="#86D3AC"/>
+  <style name="def:keyword"             foreground="#9CC3F2" bold="true"/>
+  <style name="def:constant"            foreground="#EBC277"/>
+  <style name="def:number"              foreground="#EBC277"/>
+  <style name="def:boolean"             foreground="#EBC277"/>
+  <style name="def:type"                foreground="#B9B6F4"/>
+  <style name="def:function"            foreground="#7CCBD3"/>
+  <style name="def:preprocessor"        foreground="#F2A197"/>
+  <style name="def:special-char"        foreground="#F2A197"/>
+  <style name="def:heading"             foreground="#9CC3F2" bold="true"/>
+  <style name="def:list-marker"         foreground="#F2A197" bold="true"/>
+  <style name="def:link-destination"    foreground="#9CC3F2" underline="low"/>
+  <style name="def:link-text"           foreground="#9CC3F2"/>
+  <style name="def:emphasis"            italic="true"/>
+  <style name="def:strong-emphasis"     bold="true"/>
+  <style name="def:insertion"           foreground="#86D3AC"/>
+  <style name="def:deletion"            foreground="#F2A197" strikethrough="true"/>
+  <style name="def:warning"             underline="error" underline-color="#D99A2B"/>
+  <style name="def:error"               underline="error" underline-color="#C4473A"/>
+  <style name="xml:tag"                 foreground="#9CC3F2"/>
+  <style name="xml:attribute-name"      foreground="#B9B6F4"/>
+</style-scheme>

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Nilgiri
+Comment=Calm blue-hill desktop theme for Ubuntu (light)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Nilgiri
+MetacityTheme=Nilgiri
+ButtonLayout=close,minimize,maximize:

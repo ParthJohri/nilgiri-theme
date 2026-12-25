@@ -1,0 +1,129 @@
+/* {{theme}} {{version}} - GTK 4 apps that do not use libadwaita
+ * Built from src/ by build.py. Edit src/ and rebuild instead of this file.
+ * Layers on the default stylesheet that ships inside GTK 4 itself. */
+@import url("resource:///org/gtk/libgtk/theme/Default/{{default4}}");
+
+@define-color theme_fg_color {{window_fg}};
+@define-color theme_text_color {{window_fg}};
+@define-color theme_bg_color {{window_bg}};
+@define-color theme_base_color {{view_bg}};
+@define-color theme_selected_bg_color {{accent_bg}};
+@define-color theme_selected_fg_color {{accent_fg}};
+@define-color borders {{border_strong}};
+@define-color warning_color {{warning_text}};
+@define-color error_color {{destructive_text}};
+@define-color success_color {{success_text}};
+
+window, .background, .background:backdrop, window:backdrop { color: {{window_fg}}; background-color: {{window_bg}}; }
+.view, .view:backdrop, iconview, textview > text, textview > text:backdrop, listview, gridview, columnview, list, list:backdrop {
+  color: {{window_fg}}; background-color: {{view_bg}}; }
+separator { background-color: {{border}}; }
+paned > separator { background-image: image({{border_strong}}); }
+.dim-label { color: {{muted_fg}}; opacity: 1; }
+frame, .frame { border-color: {{border_strong}}; }
+
+window.csd { border-radius: {{radius_window}}; box-shadow: 0 12px 32px 3px {{shadow_deep}}, 0 2px 7px 0 {{shadow_near}}, 0 0 0 1px {{window_edge}}; }
+window.csd:backdrop { box-shadow: 0 12px 32px 3px transparent, 0 5px 15px 1px {{shadow_near}}, 0 0 0 1px {{window_edge}}; }
+window.csd.maximized, window.csd.fullscreen, window.csd.tiled, window.csd.tiled-top, window.csd.tiled-left, window.csd.tiled-right, window.csd.tiled-bottom { border-radius: 0; }
+headerbar, headerbar:backdrop { color: {{window_fg}}; background-color: {{headerbar_bg}}; background-image: none; border-color: {{border}}; box-shadow: none; }
+headerbar:backdrop { background-color: {{window_bg}}; }
+headerbar:backdrop > windowhandle { opacity: 0.75; }
+
+button, button:backdrop { color: {{window_fg}}; border-color: {{border_strong}}; background-image: image({{control_bg}}); border-radius: {{radius_control}}; box-shadow: none; text-shadow: none; -gtk-icon-shadow: none; }
+button:hover { color: {{window_fg}}; background-image: image({{control_hover}}); }
+button:active, button:checked, button:backdrop:checked { color: {{window_fg}}; background-image: image({{control_active}}); }
+button:disabled:checked, button:disabled:checked:backdrop { color: alpha({{window_fg}}, 0.42); border-color: {{border}}; background-image: image(alpha({{control_active}}, 0.6)); }
+button:disabled, button:disabled:backdrop { color: alpha({{window_fg}}, 0.42); border-color: {{border}}; background-image: image(alpha({{control_bg}}, 0.5)); }
+headerbar stackswitcher button:checked, headerbar button.toggle:checked, headerbar button:checked,
+headerbar stackswitcher button:checked:backdrop, headerbar button.toggle:checked:backdrop, headerbar button:checked:backdrop {
+  color: {{window_fg}}; border-color: {{border_strong}}; background: image({{control_active}}); box-shadow: none; }
+button.flat, button.flat:backdrop, button.sidebar-button, windowcontrols button, windowcontrols button:backdrop { border-color: transparent; background-color: transparent; background-image: none; }
+button.flat:hover { background-image: image({{hover}}); }
+button.flat:active, button.flat:checked { background-image: image({{pressed}}); }
+button.suggested-action, button.suggested-action:backdrop { color: {{accent_fg}}; border-color: {{accent_active}}; background-image: image({{accent_bg}}); }
+button.suggested-action:hover { color: {{accent_fg}}; background-image: image({{accent_hover}}); }
+button.suggested-action:active { color: {{accent_fg}}; background-image: image({{accent_active}}); }
+button.destructive-action, button.destructive-action:backdrop { color: {{accent_fg}}; border-color: transparent; background-image: image({{destructive_bg}}); }
+.linked:not(.vertical) > button:not(:first-child):not(:last-child), .linked:not(.vertical) > entry:not(:first-child):not(:last-child) { border-radius: 0; }
+.linked:not(.vertical) > button:first-child:not(:last-child), .linked:not(.vertical) > entry:first-child:not(:last-child) { border-radius: {{radius_control}} 0 0 {{radius_control}}; }
+.linked:not(.vertical) > button:last-child:not(:first-child), .linked:not(.vertical) > entry:last-child:not(:first-child) { border-radius: 0 {{radius_control}} {{radius_control}} 0; }
+
+entry, entry:backdrop, spinbutton:not(.vertical), spinbutton:not(.vertical):backdrop, searchbar entry { color: {{window_fg}}; border-color: {{border_strong}}; background-color: {{view_bg}}; border-radius: {{radius_control}}; }
+entry:focus-within, spinbutton:not(.vertical):focus-within { outline-color: {{accent_bg}}; }
+entry:disabled, entry:disabled:backdrop, spinbutton:not(.vertical):disabled, spinbutton:not(.vertical):disabled:backdrop { color: alpha({{window_fg}}, 0.42); border-color: {{border}}; background-color: alpha({{view_bg}}, 0.5); }
+spinbutton:not(.vertical) > text { background: none; }
+spinbutton:not(.vertical) > button, spinbutton:not(.vertical) > button:backdrop, spinbutton:not(.vertical) > button:hover, spinbutton:not(.vertical) > button:active, spinbutton:not(.vertical) > button:disabled { border-color: {{border}}; background-image: none; border-radius: 0; }
+spinbutton:not(.vertical) > button:hover { background-color: {{hover}}; }
+selection, text > selection, label > selection, textview > text > selection { color: {{accent_fg}}; background-color: {{accent_bg}}; }
+
+check, radio, check:backdrop, radio:backdrop, check:hover, radio:hover { color: transparent; border-color: alpha({{window_fg}}, 0.36); background-image: image({{view_bg}}); box-shadow: none; }
+check { border-radius: 5px; }
+check:checked, radio:checked, check:indeterminate, radio:indeterminate, check:checked:backdrop, radio:checked:backdrop, check:indeterminate:backdrop, radio:indeterminate:backdrop {
+  color: {{accent_fg}}; border-color: {{accent_bg}}; background-image: image({{accent_bg}}); }
+check:disabled, radio:disabled { border-color: {{border}}; }
+check:checked:disabled, radio:checked:disabled, check:indeterminate:disabled, radio:indeterminate:disabled { border-color: transparent; background-image: image(alpha({{accent_bg}}, 0.42)); }
+
+switch, switch:backdrop { border-color: transparent; background-color: alpha({{window_fg}}, 0.2); }
+switch:checked, switch:checked:backdrop { border-color: transparent; background-color: {{accent_bg}}; }
+switch:disabled { background-color: alpha({{window_fg}}, 0.1); }
+switch:checked:disabled { background-color: alpha({{accent_bg}}, 0.4); }
+switch:disabled > slider, switch:disabled:backdrop > slider, switch > slider, switch:hover > slider, switch:checked > slider, switch:backdrop > slider, switch:checked:backdrop > slider {
+  margin: 0; min-width: 22px; min-height: 22px; border: 2px solid transparent; background-clip: padding-box; background-image: image(white); box-shadow: none; }
+switch:disabled > slider, switch:disabled:backdrop > slider { background-image: image(alpha(white, 0.6)); }
+
+scale > trough, scale > trough:backdrop, popover scale > trough, progressbar > trough, scale > trough > fill { border-color: transparent; background-color: alpha({{window_fg}}, 0.15); }
+scale > trough > highlight, progressbar > trough > progress { border-color: transparent; background-color: {{accent_bg}}; }
+scale > trough > slider, scale > trough > slider:hover, scale > trough > slider:active, scale > trough > slider:backdrop { border-color: alpha(black, 0.16); background-color: white; background-image: none; background-clip: border-box; box-shadow: 0 1px 3px alpha(black, 0.22); }
+scale > trough:disabled, scale > trough:disabled:backdrop { border-color: transparent; background-color: alpha({{window_fg}}, 0.08); }
+scale > trough:disabled > highlight, scale > trough > highlight:disabled { background-color: alpha({{accent_bg}}, 0.4); }
+scale > trough > slider:disabled, scale > trough > slider:disabled:backdrop { border-color: transparent; background-color: {{control_active}}; background-image: none; box-shadow: none; }
+/* Scales with tick marks get the same round knob instead of the stock pointer image. */
+scale.horizontal.marks-before:not(.marks-after) > trough > slider, scale.horizontal.marks-before:not(.marks-after) > trough > slider:hover,
+scale.horizontal.marks-before:not(.marks-after) > trough > slider:active, scale.horizontal.marks-before:not(.marks-after) > trough > slider:backdrop,
+scale.horizontal.marks-before:not(.marks-after) > trough > slider:disabled, scale.horizontal.marks-before:not(.marks-after) > trough > slider:disabled:backdrop,
+scale.horizontal.marks-after:not(.marks-before) > trough > slider, scale.horizontal.marks-after:not(.marks-before) > trough > slider:hover,
+scale.horizontal.marks-after:not(.marks-before) > trough > slider:active, scale.horizontal.marks-after:not(.marks-before) > trough > slider:backdrop,
+scale.horizontal.marks-after:not(.marks-before) > trough > slider:disabled, scale.horizontal.marks-after:not(.marks-before) > trough > slider:disabled:backdrop,
+scale.vertical.marks-before:not(.marks-after) > trough > slider, scale.vertical.marks-before:not(.marks-after) > trough > slider:hover,
+scale.vertical.marks-before:not(.marks-after) > trough > slider:active, scale.vertical.marks-before:not(.marks-after) > trough > slider:backdrop,
+scale.vertical.marks-before:not(.marks-after) > trough > slider:disabled, scale.vertical.marks-before:not(.marks-after) > trough > slider:disabled:backdrop,
+scale.vertical.marks-after:not(.marks-before) > trough > slider, scale.vertical.marks-after:not(.marks-before) > trough > slider:hover,
+scale.vertical.marks-after:not(.marks-before) > trough > slider:active, scale.vertical.marks-after:not(.marks-before) > trough > slider:backdrop,
+scale.vertical.marks-after:not(.marks-before) > trough > slider:disabled, scale.vertical.marks-after:not(.marks-before) > trough > slider:disabled:backdrop {
+  min-width: 18px; min-height: 18px; margin: -9px; border: 1px solid alpha(black, 0.16); border-radius: 100%;
+  background-color: white; background-image: none; background-clip: border-box; box-shadow: 0 1px 3px alpha(black, 0.22); transform: none; }
+levelbar > trough { border-color: transparent; background-color: alpha({{window_fg}}, 0.1); }
+levelbar > trough > block.high, levelbar > trough > block:not(.empty) { border-color: transparent; background-color: {{accent_bg}}; }
+levelbar > trough > block.low { border-color: transparent; background-color: {{warning_bg}}; }
+levelbar > trough > block.full { border-color: transparent; background-color: {{success_bg}}; }
+levelbar > trough > block.empty { border-color: transparent; background-color: alpha({{window_fg}}, 0.08); }
+
+notebook > header, notebook > header:backdrop { border-color: {{border}}; background-color: {{headerbar_bg}}; }
+notebook > stack:not(:only-child), notebook > stack:not(:only-child):backdrop { background-color: {{view_bg}}; }
+notebook > header > tabs > tab { color: {{muted_fg}}; }
+notebook > header > tabs > tab:hover { color: {{window_fg}}; background-color: {{hover}}; }
+notebook > header > tabs > tab:checked { color: {{window_fg}}; }
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -3px {{accent_bg}}; }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px {{accent_bg}}; }
+notebook > header.left > tabs > tab:checked { box-shadow: inset -3px 0 {{accent_bg}}; }
+notebook > header.right > tabs > tab:checked { box-shadow: inset 3px 0 {{accent_bg}}; }
+
+popover > contents, popover > arrow, popover.background > contents { color: {{window_fg}}; border-color: {{border_strong}}; background-color: {{popover_bg}}; }
+popover > contents { border-radius: {{radius_card}}; box-shadow: 0 4px 14px {{shadow}}; }
+popover.menu modelbutton { border-radius: 7px; }
+popover.menu modelbutton:hover, popover.menu modelbutton:selected { color: {{window_fg}}; background-color: {{hover}}; }
+tooltip, tooltip.background { color: #FFFFFF; background-color: #263147; border-radius: {{radius_control}}; border: none; }
+
+row:hover { background-color: {{hover}}; }
+row:selected, row:selected:hover, treeview.view:selected, treeview.view:selected:focus, treeview.view:selected:backdrop, iconview:selected,
+listview > row:selected, columnview > listview > row:selected, gridview > child:selected, flowbox > flowboxchild:selected, calendar > grid > label.day-number:selected {
+  color: {{accent_fg}}; background-color: {{accent_bg}}; }
+treeview.view > header > button, columnview > header > button { color: {{muted_fg}}; background-image: none; background-color: {{view_bg}}; border-color: {{border}}; border-radius: 0; }
+.sidebar, .sidebar:backdrop, stacksidebar list, placessidebar list, .navigation-sidebar { background-color: {{sidebar_bg}}; }
+scrollbar, scrollbar:backdrop { border-color: transparent; background-color: transparent; }
+scrollbar > range > trough > slider { background-color: alpha({{window_fg}}, 0.32); }
+scrollbar > range > trough > slider:hover { background-color: alpha({{window_fg}}, 0.5); }
+scrollbar > range > trough > slider:active { background-color: {{accent_bg}}; }
+.toolbar, searchbar > revealer > box, actionbar > revealer > box { background-color: {{headerbar_bg}}; border-color: {{border}}; }
+link, button.link, link:visited { color: {{accent_text}}; }
+calendar { color: {{window_fg}}; background-color: {{view_bg}}; border-color: {{border}}; }

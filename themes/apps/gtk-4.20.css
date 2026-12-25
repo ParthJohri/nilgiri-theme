@@ -1,0 +1,192 @@
+/* Nilgiri 0.1.0 - GTK 4 and libadwaita apps, GTK 4.20 or newer (Ubuntu 26.04 and later)
+ * Built from src/ by build.py. install.sh copies this to ~/.config/gtk-4.0/nilgiri.css
+ * and imports it from gtk.css. It follows the system light/dark switch by itself.
+ * High contrast mode is left to the system. */
+
+@media not (prefers-contrast: more) {
+:root {
+  --accent-bg-color: #2F6DB5;
+  --accent-fg-color: #FFFFFF;
+  --accent-color: #235A9C;
+  --destructive-bg-color: #BF3A2D;
+  --destructive-fg-color: #FFFFFF;
+  --destructive-color: #A93226;
+  --error-bg-color: #BF3A2D;
+  --error-fg-color: #FFFFFF;
+  --error-color: #A93226;
+  --success-bg-color: #2B7853;
+  --success-fg-color: #FFFFFF;
+  --success-color: #236546;
+  --warning-bg-color: #D99A2B;
+  --warning-fg-color: #2A1E05;
+  --warning-color: #85560A;
+
+  --window-bg-color: #F5F7FA;
+  --window-fg-color: #1F2533;
+  --view-bg-color: #FFFFFF;
+  --view-fg-color: #1F2533;
+  --headerbar-bg-color: #EFF2F7;
+  --headerbar-fg-color: #1F2533;
+  --headerbar-border-color: #1F2533;
+  --headerbar-backdrop-color: #F5F7FA;
+  --headerbar-shade-color: rgba(31, 37, 51, 0.13);
+  --headerbar-darker-shade-color: rgba(31, 37, 51, 0.13);
+  --sidebar-bg-color: #E8ECF4;
+  --sidebar-fg-color: #1F2533;
+  --sidebar-backdrop-color: #EDF0F6;
+  --sidebar-border-color: rgba(31, 37, 51, 0.13);
+  --sidebar-shade-color: rgba(31, 37, 51, 0.13);
+  --secondary-sidebar-bg-color: #EDF0F6;
+  --secondary-sidebar-fg-color: #1F2533;
+  --secondary-sidebar-backdrop-color: #F5F7FA;
+  --secondary-sidebar-border-color: rgba(31, 37, 51, 0.13);
+  --secondary-sidebar-shade-color: rgba(31, 37, 51, 0.13);
+  --card-bg-color: #FFFFFF;
+  --card-fg-color: #1F2533;
+  --card-shade-color: rgba(31, 37, 51, 0.08);
+  --dialog-bg-color: #F5F7FA;
+  --dialog-fg-color: #1F2533;
+  --popover-bg-color: #FFFFFF;
+  --popover-fg-color: #1F2533;
+  --popover-shade-color: rgba(31, 37, 51, 0.08);
+  --thumbnail-bg-color: #FFFFFF;
+  --thumbnail-fg-color: #1F2533;
+  --overview-bg-color: #EDF0F6;
+  --overview-fg-color: #1F2533;
+  --shade-color: rgba(31, 37, 51, 0.08);
+
+  --nilgiri-accent-tint: rgba(47, 109, 181, 0.16);
+  --nilgiri-accent-text: #235A9C;
+  --nilgiri-accent-bg: #2F6DB5;
+  --nilgiri-accent-fg: #FFFFFF;
+  --nilgiri-destructive-bg: #BF3A2D;
+  --nilgiri-leaf-near: #1E4C85;
+  --nilgiri-leaf-mid: #3A74B8;
+  --nilgiri-leaf-far: #5F8EC2;
+  --nilgiri-leaf-idle: #A3ACBC;
+  --nilgiri-leaf-glyph: #FFFFFF;
+  --nilgiri-shadow-deep: rgba(20, 32, 60, 0.26);
+  --nilgiri-shadow-near: rgba(20, 32, 60, 0.14);
+  --nilgiri-window-edge: rgba(20, 32, 60, 0.13);
+  --nilgiri-inset-bg: #F0F3F8;
+  --nilgiri-key-bg: rgba(31, 45, 78, 0.11);
+  --nilgiri-key-hover: rgba(31, 45, 78, 0.16);
+  --nilgiri-key-active: rgba(31, 45, 78, 0.23);
+}
+}
+
+@media (prefers-color-scheme: dark) and (not (prefers-contrast: more)) {
+:root {
+  --accent-bg-color: #3873BC;
+  --accent-fg-color: #FFFFFF;
+  --accent-color: #9CC3F2;
+  --destructive-bg-color: #C4473A;
+  --destructive-fg-color: #FFFFFF;
+  --destructive-color: #F2A197;
+  --error-bg-color: #C4473A;
+  --error-fg-color: #FFFFFF;
+  --error-color: #F2A197;
+  --success-bg-color: #2B7853;
+  --success-fg-color: #FFFFFF;
+  --success-color: #86D3AC;
+  --warning-bg-color: #D99A2B;
+  --warning-fg-color: #2A1E05;
+  --warning-color: #EBC277;
+
+  --window-bg-color: #1B202B;
+  --window-fg-color: #E7EBF3;
+  --view-bg-color: #161B24;
+  --view-fg-color: #E7EBF3;
+  --headerbar-bg-color: #242A38;
+  --headerbar-fg-color: #E7EBF3;
+  --headerbar-border-color: #E7EBF3;
+  --headerbar-backdrop-color: #1B202B;
+  --headerbar-shade-color: rgba(231, 235, 243, 0.13);
+  --headerbar-darker-shade-color: rgba(231, 235, 243, 0.13);
+  --sidebar-bg-color: #202633;
+  --sidebar-fg-color: #E7EBF3;
+  --sidebar-backdrop-color: #1D222E;
+  --sidebar-border-color: rgba(231, 235, 243, 0.13);
+  --sidebar-shade-color: rgba(231, 235, 243, 0.13);
+  --secondary-sidebar-bg-color: #1D222E;
+  --secondary-sidebar-fg-color: #E7EBF3;
+  --secondary-sidebar-backdrop-color: #1B202B;
+  --secondary-sidebar-border-color: rgba(231, 235, 243, 0.13);
+  --secondary-sidebar-shade-color: rgba(231, 235, 243, 0.13);
+  --card-bg-color: #272E3D;
+  --card-fg-color: #E7EBF3;
+  --card-shade-color: rgba(0, 0, 0, 0.30);
+  --dialog-bg-color: #262D3B;
+  --dialog-fg-color: #E7EBF3;
+  --popover-bg-color: #2B3242;
+  --popover-fg-color: #E7EBF3;
+  --popover-shade-color: rgba(0, 0, 0, 0.30);
+  --thumbnail-bg-color: #272E3D;
+  --thumbnail-fg-color: #E7EBF3;
+  --overview-bg-color: #1D222E;
+  --overview-fg-color: #E7EBF3;
+  --shade-color: rgba(0, 0, 0, 0.30);
+
+  --nilgiri-accent-tint: rgba(122, 165, 218, 0.20);
+  --nilgiri-accent-text: #9CC3F2;
+  --nilgiri-accent-bg: #3873BC;
+  --nilgiri-accent-fg: #FFFFFF;
+  --nilgiri-destructive-bg: #C4473A;
+  --nilgiri-leaf-near: #A9CBF5;
+  --nilgiri-leaf-mid: #7AA5DA;
+  --nilgiri-leaf-far: #5A80B0;
+  --nilgiri-leaf-idle: #5B6475;
+  --nilgiri-leaf-glyph: #13171F;
+  --nilgiri-shadow-deep: rgba(0, 0, 0, 0.42);
+  --nilgiri-shadow-near: rgba(0, 0, 0, 0.26);
+  --nilgiri-window-edge: rgba(0, 0, 0, 0.45);
+  --nilgiri-inset-bg: #1A1F2A;
+  --nilgiri-key-bg: rgba(231, 235, 243, 0.13);
+  --nilgiri-key-hover: rgba(231, 235, 243, 0.19);
+  --nilgiri-key-active: rgba(231, 235, 243, 0.27);
+}
+}
+
+@media not (prefers-contrast: more) {
+/* Window buttons: three tea leaves, near ridge to far ridge.
+ * The clickable button stays 24 px; only the leaf inside is painted. */
+windowcontrols { border-spacing: 0; }
+windowcontrols > button.close, windowcontrols > button.minimize, windowcontrols > button.maximize {
+  min-width: 24px; min-height: 24px; padding: 0; margin: 0; background: none; box-shadow: none; }
+windowcontrols > button.close > image, windowcontrols > button.minimize > image, windowcontrols > button.maximize > image {
+  min-width: 14px; min-height: 14px; margin: 5px; padding: 0; -gtk-icon-size: 10px;
+  border-radius: 10px 3px 10px 3px; box-shadow: none; color: transparent; transition: none; }
+windowcontrols > button.close > image { background: var(--nilgiri-leaf-near); }
+windowcontrols > button.minimize > image { background: var(--nilgiri-leaf-mid); }
+windowcontrols > button.maximize > image { background: var(--nilgiri-leaf-far); }
+windowcontrols:backdrop > button.close > image,
+windowcontrols:backdrop > button.minimize > image,
+windowcontrols:backdrop > button.maximize > image { background: var(--nilgiri-leaf-idle); }
+windowcontrols:hover > button.close > image,
+windowcontrols:hover > button.minimize > image,
+windowcontrols:hover > button.maximize > image { color: var(--nilgiri-leaf-glyph); }
+windowcontrols > button.close:hover > image { color: var(--nilgiri-accent-fg); background: var(--nilgiri-destructive-bg); }
+windowcontrols > button.minimize:hover > image,
+windowcontrols > button.maximize:hover > image { color: var(--nilgiri-accent-fg); background: var(--nilgiri-accent-bg); }
+windowcontrols > button.close:active > image,
+windowcontrols > button.minimize:active > image,
+windowcontrols > button.maximize:active > image { filter: brightness(0.82); }
+windowcontrols > button:focus-visible { outline: 2px solid var(--nilgiri-accent-bg); outline-offset: -3px; border-radius: 6px; }
+
+/* Sidebars: the selected row reads as accent, not grey. */
+.navigation-sidebar > row:selected, .navigation-sidebar > row:selected:hover {
+  color: var(--nilgiri-accent-text); background-color: var(--nilgiri-accent-tint); }
+
+/* Windows sit above the desktop: one soft deep shadow, one close to the edge.
+ * Both states use the same extents so windows do not jump when focus moves. */
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-right):not(.tiled-bottom):not(.tiled-left):not(.messagedialog):not(.message) {
+  box-shadow: 0 12px 32px 3px var(--nilgiri-shadow-deep), 0 2px 7px 0 var(--nilgiri-shadow-near), 0 0 0 1px var(--nilgiri-window-edge); }
+window.csd:backdrop:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-right):not(.tiled-bottom):not(.tiled-left):not(.messagedialog):not(.message) {
+  box-shadow: 0 12px 32px 3px transparent, 0 5px 15px 1px var(--nilgiri-shadow-near), 0 0 0 1px var(--nilgiri-window-edge); }
+
+/* Calculator: its panels and keys are fixed greys, so bring them into the palette. */
+.history-view, mathconverter { background-color: var(--nilgiri-inset-bg); }
+.math-buttons .number-button { background-color: var(--nilgiri-key-bg); }
+.math-buttons .number-button:hover { background-color: var(--nilgiri-key-hover); }
+.math-buttons .number-button:active, .math-buttons .number-button.keyboard-activating { background-color: var(--nilgiri-key-active); }
+}

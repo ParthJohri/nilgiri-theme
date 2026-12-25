@@ -1,0 +1,89 @@
+/* Nilgiri 0.1.0 - GTK 4 and libadwaita apps before GTK 4.20 (Ubuntu 24.04), dark
+ * Built from src/ by build.py. install.sh copies this to ~/.config/gtk-4.0/nilgiri.css
+ * and imports it from gtk.css. */
+@define-color accent_bg_color #3873BC;
+@define-color accent_fg_color #FFFFFF;
+@define-color accent_color #9CC3F2;
+@define-color destructive_bg_color #C4473A;
+@define-color destructive_fg_color #FFFFFF;
+@define-color destructive_color #F2A197;
+@define-color error_bg_color #C4473A;
+@define-color error_fg_color #FFFFFF;
+@define-color error_color #F2A197;
+@define-color success_bg_color #2B7853;
+@define-color success_fg_color #FFFFFF;
+@define-color success_color #86D3AC;
+@define-color warning_bg_color #D99A2B;
+@define-color warning_fg_color #2A1E05;
+@define-color warning_color #EBC277;
+@define-color window_bg_color #1B202B;
+@define-color window_fg_color #E7EBF3;
+@define-color view_bg_color #161B24;
+@define-color view_fg_color #E7EBF3;
+@define-color headerbar_bg_color #242A38;
+@define-color headerbar_fg_color #E7EBF3;
+@define-color headerbar_border_color #E7EBF3;
+@define-color headerbar_backdrop_color #1B202B;
+@define-color headerbar_shade_color rgba(231, 235, 243, 0.13);
+@define-color headerbar_darker_shade_color rgba(231, 235, 243, 0.13);
+@define-color sidebar_bg_color #202633;
+@define-color sidebar_fg_color #E7EBF3;
+@define-color sidebar_backdrop_color #1D222E;
+@define-color sidebar_shade_color rgba(231, 235, 243, 0.13);
+@define-color secondary_sidebar_bg_color #1D222E;
+@define-color secondary_sidebar_fg_color #E7EBF3;
+@define-color secondary_sidebar_backdrop_color #1B202B;
+@define-color secondary_sidebar_shade_color rgba(231, 235, 243, 0.13);
+@define-color card_bg_color #272E3D;
+@define-color card_fg_color #E7EBF3;
+@define-color card_shade_color rgba(0, 0, 0, 0.30);
+@define-color dialog_bg_color #262D3B;
+@define-color dialog_fg_color #E7EBF3;
+@define-color popover_bg_color #2B3242;
+@define-color popover_fg_color #E7EBF3;
+@define-color popover_shade_color rgba(0, 0, 0, 0.30);
+@define-color thumbnail_bg_color #272E3D;
+@define-color thumbnail_fg_color #E7EBF3;
+@define-color shade_color rgba(0, 0, 0, 0.30);
+
+/* Window buttons: three tea leaves, near ridge to far ridge.
+ * The clickable button stays 24 px; only the leaf inside is painted. */
+windowcontrols { border-spacing: 0; }
+windowcontrols > button.close, windowcontrols > button.minimize, windowcontrols > button.maximize {
+  min-width: 24px; min-height: 24px; padding: 0; margin: 0; background: none; box-shadow: none; }
+windowcontrols > button.close > image, windowcontrols > button.minimize > image, windowcontrols > button.maximize > image {
+  min-width: 14px; min-height: 14px; margin: 5px; padding: 0; -gtk-icon-size: 10px;
+  border-radius: 10px 3px 10px 3px; box-shadow: none; color: transparent; transition: none; }
+windowcontrols > button.close > image { background: #A9CBF5; }
+windowcontrols > button.minimize > image { background: #7AA5DA; }
+windowcontrols > button.maximize > image { background: #5A80B0; }
+windowcontrols:backdrop > button.close > image,
+windowcontrols:backdrop > button.minimize > image,
+windowcontrols:backdrop > button.maximize > image { background: #5B6475; }
+windowcontrols:hover > button.close > image,
+windowcontrols:hover > button.minimize > image,
+windowcontrols:hover > button.maximize > image { color: #13171F; }
+windowcontrols > button.close:hover > image { color: #FFFFFF; background: #C4473A; }
+windowcontrols > button.minimize:hover > image,
+windowcontrols > button.maximize:hover > image { color: #FFFFFF; background: #3873BC; }
+windowcontrols > button.close:active > image,
+windowcontrols > button.minimize:active > image,
+windowcontrols > button.maximize:active > image { filter: brightness(0.82); }
+windowcontrols > button:focus-visible { outline: 2px solid #3873BC; outline-offset: -3px; border-radius: 6px; }
+
+/* Sidebars: the selected row reads as accent, not grey. */
+.navigation-sidebar > row:selected, .navigation-sidebar > row:selected:hover {
+  color: #9CC3F2; background-color: rgba(122, 165, 218, 0.20); }
+
+/* Windows sit above the desktop: one soft deep shadow, one close to the edge.
+ * Both states use the same extents so windows do not jump when focus moves. */
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-right):not(.tiled-bottom):not(.tiled-left):not(.messagedialog):not(.message) {
+  box-shadow: 0 12px 32px 3px rgba(0, 0, 0, 0.42), 0 2px 7px 0 rgba(0, 0, 0, 0.26), 0 0 0 1px rgba(0, 0, 0, 0.45); }
+window.csd:backdrop:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-right):not(.tiled-bottom):not(.tiled-left):not(.messagedialog):not(.message) {
+  box-shadow: 0 12px 32px 3px transparent, 0 5px 15px 1px rgba(0, 0, 0, 0.26), 0 0 0 1px rgba(0, 0, 0, 0.45); }
+
+/* Calculator: its panels and keys are fixed greys, so bring them into the palette. */
+.history-view, mathconverter { background-color: #1A1F2A; }
+.math-buttons .number-button { background-color: rgba(231, 235, 243, 0.13); }
+.math-buttons .number-button:hover { background-color: rgba(231, 235, 243, 0.19); }
+.math-buttons .number-button:active, .math-buttons .number-button.keyboard-activating { background-color: rgba(231, 235, 243, 0.27); }

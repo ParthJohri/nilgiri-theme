@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name={{theme}}
+Comment=Calm blue-hill desktop theme for Ubuntu ({{mode}})
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme={{theme}}
+MetacityTheme={{theme}}
+ButtonLayout=close,minimize,maximize:

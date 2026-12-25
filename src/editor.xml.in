@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="{{scheme_id}}" name="{{theme_label}}" version="1.0">
+  <author>Nilgiri theme</author>
+  <description>Matches the Nilgiri desktop theme</description>
+  <metadata>
+    <property name="variant">{{mode}}</property>
+    <property name="{{other_mode}}-variant">{{other_id}}</property>
+  </metadata>
+
+  <style name="text"                    foreground="{{code_fg}}" background="{{view_bg}}"/>
+  <style name="selection"               background="{{code_select}}"/>
+  <style name="cursor"                  foreground="{{accent_text}}"/>
+  <style name="current-line"            background="{{code_line}}"/>
+  <style name="line-numbers"            foreground="{{code_number}}" background="{{view_bg}}"/>
+  <style name="current-line-number"     foreground="{{accent_text}}" background="{{code_line}}" bold="true"/>
+  <style name="bracket-match"           foreground="{{accent_text}}" background="{{code_select}}" bold="true"/>
+  <style name="search-match"            foreground="{{code_fg}}" background="{{code_match}}"/>
+  <style name="background-pattern"      background="{{code_line}}"/>
+  <style name="draw-spaces"             foreground="{{code_number}}"/>
+  <style name="right-margin"            foreground="{{code_number}}" background="{{code_number}}"/>
+
+  <style name="def:comment"             foreground="{{code_comment}}" italic="true"/>
+  <style name="def:string"              foreground="{{code_string}}"/>
+  <style name="def:keyword"             foreground="{{code_keyword}}" bold="true"/>
+  <style name="def:constant"            foreground="{{code_constant}}"/>
+  <style name="def:number"              foreground="{{code_constant}}"/>
+  <style name="def:boolean"             foreground="{{code_constant}}"/>
+  <style name="def:type"                foreground="{{code_type}}"/>
+  <style name="def:function"            foreground="{{code_function}}"/>
+  <style name="def:preprocessor"        foreground="{{code_special}}"/>
+  <style name="def:special-char"        foreground="{{code_special}}"/>
+  <style name="def:heading"             foreground="{{code_keyword}}" bold="true"/>
+  <style name="def:list-marker"         foreground="{{code_special}}" bold="true"/>
+  <style name="def:link-destination"    foreground="{{accent_text}}" underline="low"/>
+  <style name="def:link-text"           foreground="{{accent_text}}"/>
+  <style name="def:emphasis"            italic="true"/>
+  <style name="def:strong-emphasis"     bold="true"/>
+  <style name="def:insertion"           foreground="{{success_text}}"/>
+  <style name="def:deletion"            foreground="{{destructive_text}}" strikethrough="true"/>
+  <style name="def:warning"             underline="error" underline-color="{{warning_bg}}"/>
+  <style name="def:error"               underline="error" underline-color="{{destructive_bg}}"/>
+  <style name="xml:tag"                 foreground="{{code_keyword}}"/>
+  <style name="xml:attribute-name"      foreground="{{code_type}}"/>
+</style-scheme>

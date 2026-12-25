@@ -1,0 +1,129 @@
+/* Nilgiri 0.1.0 - GTK 4 apps that do not use libadwaita
+ * Built from src/ by build.py. Edit src/ and rebuild instead of this file.
+ * Layers on the default stylesheet that ships inside GTK 4 itself. */
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-light.css");
+
+@define-color theme_fg_color #1F2533;
+@define-color theme_text_color #1F2533;
+@define-color theme_bg_color #F5F7FA;
+@define-color theme_base_color #FFFFFF;
+@define-color theme_selected_bg_color #2F6DB5;
+@define-color theme_selected_fg_color #FFFFFF;
+@define-color borders rgba(31, 37, 51, 0.24);
+@define-color warning_color #85560A;
+@define-color error_color #A93226;
+@define-color success_color #236546;
+
+window, .background, .background:backdrop, window:backdrop { color: #1F2533; background-color: #F5F7FA; }
+.view, .view:backdrop, iconview, textview > text, textview > text:backdrop, listview, gridview, columnview, list, list:backdrop {
+  color: #1F2533; background-color: #FFFFFF; }
+separator { background-color: rgba(31, 37, 51, 0.13); }
+paned > separator { background-image: image(rgba(31, 37, 51, 0.24)); }
+.dim-label { color: #586174; opacity: 1; }
+frame, .frame { border-color: rgba(31, 37, 51, 0.24); }
+
+window.csd { border-radius: 14px; box-shadow: 0 12px 32px 3px rgba(20, 32, 60, 0.26), 0 2px 7px 0 rgba(20, 32, 60, 0.14), 0 0 0 1px rgba(20, 32, 60, 0.13); }
+window.csd:backdrop { box-shadow: 0 12px 32px 3px transparent, 0 5px 15px 1px rgba(20, 32, 60, 0.14), 0 0 0 1px rgba(20, 32, 60, 0.13); }
+window.csd.maximized, window.csd.fullscreen, window.csd.tiled, window.csd.tiled-top, window.csd.tiled-left, window.csd.tiled-right, window.csd.tiled-bottom { border-radius: 0; }
+headerbar, headerbar:backdrop { color: #1F2533; background-color: #EFF2F7; background-image: none; border-color: rgba(31, 37, 51, 0.13); box-shadow: none; }
+headerbar:backdrop { background-color: #F5F7FA; }
+headerbar:backdrop > windowhandle { opacity: 0.75; }
+
+button, button:backdrop { color: #1F2533; border-color: rgba(31, 37, 51, 0.24); background-image: image(#FFFFFF); border-radius: 8px; box-shadow: none; text-shadow: none; -gtk-icon-shadow: none; }
+button:hover { color: #1F2533; background-image: image(#F2F5FA); }
+button:active, button:checked, button:backdrop:checked { color: #1F2533; background-image: image(#DDE3EE); }
+button:disabled:checked, button:disabled:checked:backdrop { color: alpha(#1F2533, 0.42); border-color: rgba(31, 37, 51, 0.13); background-image: image(alpha(#DDE3EE, 0.6)); }
+button:disabled, button:disabled:backdrop { color: alpha(#1F2533, 0.42); border-color: rgba(31, 37, 51, 0.13); background-image: image(alpha(#FFFFFF, 0.5)); }
+headerbar stackswitcher button:checked, headerbar button.toggle:checked, headerbar button:checked,
+headerbar stackswitcher button:checked:backdrop, headerbar button.toggle:checked:backdrop, headerbar button:checked:backdrop {
+  color: #1F2533; border-color: rgba(31, 37, 51, 0.24); background: image(#DDE3EE); box-shadow: none; }
+button.flat, button.flat:backdrop, button.sidebar-button, windowcontrols button, windowcontrols button:backdrop { border-color: transparent; background-color: transparent; background-image: none; }
+button.flat:hover { background-image: image(rgba(31, 37, 51, 0.06)); }
+button.flat:active, button.flat:checked { background-image: image(rgba(31, 37, 51, 0.11)); }
+button.suggested-action, button.suggested-action:backdrop { color: #FFFFFF; border-color: #275D9C; background-image: image(#2F6DB5); }
+button.suggested-action:hover { color: #FFFFFF; background-image: image(#3A7AC4); }
+button.suggested-action:active { color: #FFFFFF; background-image: image(#275D9C); }
+button.destructive-action, button.destructive-action:backdrop { color: #FFFFFF; border-color: transparent; background-image: image(#BF3A2D); }
+.linked:not(.vertical) > button:not(:first-child):not(:last-child), .linked:not(.vertical) > entry:not(:first-child):not(:last-child) { border-radius: 0; }
+.linked:not(.vertical) > button:first-child:not(:last-child), .linked:not(.vertical) > entry:first-child:not(:last-child) { border-radius: 8px 0 0 8px; }
+.linked:not(.vertical) > button:last-child:not(:first-child), .linked:not(.vertical) > entry:last-child:not(:first-child) { border-radius: 0 8px 8px 0; }
+
+entry, entry:backdrop, spinbutton:not(.vertical), spinbutton:not(.vertical):backdrop, searchbar entry { color: #1F2533; border-color: rgba(31, 37, 51, 0.24); background-color: #FFFFFF; border-radius: 8px; }
+entry:focus-within, spinbutton:not(.vertical):focus-within { outline-color: #2F6DB5; }
+entry:disabled, entry:disabled:backdrop, spinbutton:not(.vertical):disabled, spinbutton:not(.vertical):disabled:backdrop { color: alpha(#1F2533, 0.42); border-color: rgba(31, 37, 51, 0.13); background-color: alpha(#FFFFFF, 0.5); }
+spinbutton:not(.vertical) > text { background: none; }
+spinbutton:not(.vertical) > button, spinbutton:not(.vertical) > button:backdrop, spinbutton:not(.vertical) > button:hover, spinbutton:not(.vertical) > button:active, spinbutton:not(.vertical) > button:disabled { border-color: rgba(31, 37, 51, 0.13); background-image: none; border-radius: 0; }
+spinbutton:not(.vertical) > button:hover { background-color: rgba(31, 37, 51, 0.06); }
+selection, text > selection, label > selection, textview > text > selection { color: #FFFFFF; background-color: #2F6DB5; }
+
+check, radio, check:backdrop, radio:backdrop, check:hover, radio:hover { color: transparent; border-color: alpha(#1F2533, 0.36); background-image: image(#FFFFFF); box-shadow: none; }
+check { border-radius: 5px; }
+check:checked, radio:checked, check:indeterminate, radio:indeterminate, check:checked:backdrop, radio:checked:backdrop, check:indeterminate:backdrop, radio:indeterminate:backdrop {
+  color: #FFFFFF; border-color: #2F6DB5; background-image: image(#2F6DB5); }
+check:disabled, radio:disabled { border-color: rgba(31, 37, 51, 0.13); }
+check:checked:disabled, radio:checked:disabled, check:indeterminate:disabled, radio:indeterminate:disabled { border-color: transparent; background-image: image(alpha(#2F6DB5, 0.42)); }
+
+switch, switch:backdrop { border-color: transparent; background-color: alpha(#1F2533, 0.2); }
+switch:checked, switch:checked:backdrop { border-color: transparent; background-color: #2F6DB5; }
+switch:disabled { background-color: alpha(#1F2533, 0.1); }
+switch:checked:disabled { background-color: alpha(#2F6DB5, 0.4); }
+switch:disabled > slider, switch:disabled:backdrop > slider, switch > slider, switch:hover > slider, switch:checked > slider, switch:backdrop > slider, switch:checked:backdrop > slider {
+  margin: 0; min-width: 22px; min-height: 22px; border: 2px solid transparent; background-clip: padding-box; background-image: image(white); box-shadow: none; }
+switch:disabled > slider, switch:disabled:backdrop > slider { background-image: image(alpha(white, 0.6)); }
+
+scale > trough, scale > trough:backdrop, popover scale > trough, progressbar > trough, scale > trough > fill { border-color: transparent; background-color: alpha(#1F2533, 0.15); }
+scale > trough > highlight, progressbar > trough > progress { border-color: transparent; background-color: #2F6DB5; }
+scale > trough > slider, scale > trough > slider:hover, scale > trough > slider:active, scale > trough > slider:backdrop { border-color: alpha(black, 0.16); background-color: white; background-image: none; background-clip: border-box; box-shadow: 0 1px 3px alpha(black, 0.22); }
+scale > trough:disabled, scale > trough:disabled:backdrop { border-color: transparent; background-color: alpha(#1F2533, 0.08); }
+scale > trough:disabled > highlight, scale > trough > highlight:disabled { background-color: alpha(#2F6DB5, 0.4); }
+scale > trough > slider:disabled, scale > trough > slider:disabled:backdrop { border-color: transparent; background-color: #DDE3EE; background-image: none; box-shadow: none; }
+/* Scales with tick marks get the same round knob instead of the stock pointer image. */
+scale.horizontal.marks-before:not(.marks-after) > trough > slider, scale.horizontal.marks-before:not(.marks-after) > trough > slider:hover,
+scale.horizontal.marks-before:not(.marks-after) > trough > slider:active, scale.horizontal.marks-before:not(.marks-after) > trough > slider:backdrop,
+scale.horizontal.marks-before:not(.marks-after) > trough > slider:disabled, scale.horizontal.marks-before:not(.marks-after) > trough > slider:disabled:backdrop,
+scale.horizontal.marks-after:not(.marks-before) > trough > slider, scale.horizontal.marks-after:not(.marks-before) > trough > slider:hover,
+scale.horizontal.marks-after:not(.marks-before) > trough > slider:active, scale.horizontal.marks-after:not(.marks-before) > trough > slider:backdrop,
+scale.horizontal.marks-after:not(.marks-before) > trough > slider:disabled, scale.horizontal.marks-after:not(.marks-before) > trough > slider:disabled:backdrop,
+scale.vertical.marks-before:not(.marks-after) > trough > slider, scale.vertical.marks-before:not(.marks-after) > trough > slider:hover,
+scale.vertical.marks-before:not(.marks-after) > trough > slider:active, scale.vertical.marks-before:not(.marks-after) > trough > slider:backdrop,
+scale.vertical.marks-before:not(.marks-after) > trough > slider:disabled, scale.vertical.marks-before:not(.marks-after) > trough > slider:disabled:backdrop,
+scale.vertical.marks-after:not(.marks-before) > trough > slider, scale.vertical.marks-after:not(.marks-before) > trough > slider:hover,
+scale.vertical.marks-after:not(.marks-before) > trough > slider:active, scale.vertical.marks-after:not(.marks-before) > trough > slider:backdrop,
+scale.vertical.marks-after:not(.marks-before) > trough > slider:disabled, scale.vertical.marks-after:not(.marks-before) > trough > slider:disabled:backdrop {
+  min-width: 18px; min-height: 18px; margin: -9px; border: 1px solid alpha(black, 0.16); border-radius: 100%;
+  background-color: white; background-image: none; background-clip: border-box; box-shadow: 0 1px 3px alpha(black, 0.22); transform: none; }
+levelbar > trough { border-color: transparent; background-color: alpha(#1F2533, 0.1); }
+levelbar > trough > block.high, levelbar > trough > block:not(.empty) { border-color: transparent; background-color: #2F6DB5; }
+levelbar > trough > block.low { border-color: transparent; background-color: #D99A2B; }
+levelbar > trough > block.full { border-color: transparent; background-color: #2B7853; }
+levelbar > trough > block.empty { border-color: transparent; background-color: alpha(#1F2533, 0.08); }
+
+notebook > header, notebook > header:backdrop { border-color: rgba(31, 37, 51, 0.13); background-color: #EFF2F7; }
+notebook > stack:not(:only-child), notebook > stack:not(:only-child):backdrop { background-color: #FFFFFF; }
+notebook > header > tabs > tab { color: #586174; }
+notebook > header > tabs > tab:hover { color: #1F2533; background-color: rgba(31, 37, 51, 0.06); }
+notebook > header > tabs > tab:checked { color: #1F2533; }
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -3px #2F6DB5; }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px #2F6DB5; }
+notebook > header.left > tabs > tab:checked { box-shadow: inset -3px 0 #2F6DB5; }
+notebook > header.right > tabs > tab:checked { box-shadow: inset 3px 0 #2F6DB5; }
+
+popover > contents, popover > arrow, popover.background > contents { color: #1F2533; border-color: rgba(31, 37, 51, 0.24); background-color: #FFFFFF; }
+popover > contents { border-radius: 12px; box-shadow: 0 4px 14px rgba(20, 30, 52, 0.24); }
+popover.menu modelbutton { border-radius: 7px; }
+popover.menu modelbutton:hover, popover.menu modelbutton:selected { color: #1F2533; background-color: rgba(31, 37, 51, 0.06); }
+tooltip, tooltip.background { color: #FFFFFF; background-color: #263147; border-radius: 8px; border: none; }
+
+row:hover { background-color: rgba(31, 37, 51, 0.06); }
+row:selected, row:selected:hover, treeview.view:selected, treeview.view:selected:focus, treeview.view:selected:backdrop, iconview:selected,
+listview > row:selected, columnview > listview > row:selected, gridview > child:selected, flowbox > flowboxchild:selected, calendar > grid > label.day-number:selected {
+  color: #FFFFFF; background-color: #2F6DB5; }
+treeview.view > header > button, columnview > header > button { color: #586174; background-image: none; background-color: #FFFFFF; border-color: rgba(31, 37, 51, 0.13); border-radius: 0; }
+.sidebar, .sidebar:backdrop, stacksidebar list, placessidebar list, .navigation-sidebar { background-color: #E8ECF4; }
+scrollbar, scrollbar:backdrop { border-color: transparent; background-color: transparent; }
+scrollbar > range > trough > slider { background-color: alpha(#1F2533, 0.32); }
+scrollbar > range > trough > slider:hover { background-color: alpha(#1F2533, 0.5); }
+scrollbar > range > trough > slider:active { background-color: #2F6DB5; }
+.toolbar, searchbar > revealer > box, actionbar > revealer > box { background-color: #EFF2F7; border-color: rgba(31, 37, 51, 0.13); }
+link, button.link, link:visited { color: #235A9C; }
+calendar { color: #1F2533; background-color: #FFFFFF; border-color: rgba(31, 37, 51, 0.13); }

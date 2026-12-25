@@ -1,0 +1,68 @@
+/* {{theme}} {{version}} - GTK 3
+ * Built from src/ by build.py. Edit src/ and rebuild instead of this file.
+ * Layers on the Adwaita stylesheet that ships inside GTK 3 itself. */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/{{adwaita3}}");
+
+@define-color window_bg_color {{window_bg}};
+@define-color window_fg_color {{window_fg}};
+@define-color muted_fg_color {{muted_fg}};
+@define-color view_bg_color {{view_bg}};
+@define-color view_fg_color {{window_fg}};
+@define-color headerbar_bg_color {{headerbar_bg}};
+@define-color headerbar_fg_color {{window_fg}};
+@define-color sidebar_bg_color {{sidebar_bg}};
+@define-color sidebar_backdrop_color {{sidebar_backdrop}};
+@define-color card_bg_color {{card_bg}};
+@define-color popover_bg_color {{popover_bg}};
+@define-color control_bg_color {{control_bg}};
+@define-color control_hover_color {{control_hover}};
+@define-color control_active_color {{control_active}};
+@define-color border_color {{border}};
+@define-color border_strong_color {{border_strong}};
+@define-color hover_color {{hover}};
+@define-color pressed_color {{pressed}};
+@define-color accent_bg_color {{accent_bg}};
+@define-color accent_hover_color {{accent_hover}};
+@define-color accent_active_color {{accent_active}};
+@define-color accent_fg_color {{accent_fg}};
+@define-color accent_color {{accent_text}};
+@define-color destructive_bg_color {{destructive_bg}};
+@define-color destructive_color {{destructive_text}};
+@define-color success_bg_color {{success_bg}};
+@define-color success_color {{success_text}};
+@define-color warning_bg_color {{warning_bg}};
+@define-color warning_fg_color {{warning_fg}};
+@define-color warning_color {{warning_text}};
+@define-color error_bg_color {{destructive_bg}};
+@define-color error_color {{destructive_text}};
+@define-color leaf_near {{leaf_near}};
+@define-color leaf_mid {{leaf_mid}};
+@define-color leaf_far {{leaf_far}};
+@define-color leaf_idle {{leaf_idle}};
+@define-color leaf_glyph {{leaf_glyph}};
+
+/* Names that GTK 3 apps look up directly */
+@define-color theme_fg_color @window_fg_color;
+@define-color theme_text_color @view_fg_color;
+@define-color theme_bg_color @window_bg_color;
+@define-color theme_base_color @view_bg_color;
+@define-color theme_selected_bg_color @accent_bg_color;
+@define-color theme_selected_fg_color @accent_fg_color;
+@define-color insensitive_bg_color @window_bg_color;
+@define-color insensitive_fg_color alpha(@window_fg_color, 0.45);
+@define-color insensitive_base_color @view_bg_color;
+@define-color theme_unfocused_fg_color @window_fg_color;
+@define-color theme_unfocused_text_color @view_fg_color;
+@define-color theme_unfocused_bg_color @window_bg_color;
+@define-color theme_unfocused_base_color @view_bg_color;
+@define-color theme_unfocused_selected_bg_color @accent_bg_color;
+@define-color theme_unfocused_selected_fg_color @accent_fg_color;
+@define-color borders @border_strong_color;
+@define-color unfocused_borders @border_color;
+@define-color wm_title @headerbar_fg_color;
+@define-color wm_unfocused_title @muted_fg_color;
+@define-color wm_borders_edge transparent;
+@define-color wm_bg_a @headerbar_bg_color;
+@define-color wm_bg_b @headerbar_bg_color;
+@define-color content_view_bg @view_bg_color;
+@define-color text_view_bg @view_bg_color;
