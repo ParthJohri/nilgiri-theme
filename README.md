@@ -18,7 +18,7 @@ Inter typeface, and matching text editor and terminal colours.
 | --- | --- |
 | Ridge Flight | Your wallpaper lifts off and flies over hill after hill, from morning to a starry night |
 | Monsoon Window | Rain runs down the glass in front of a town's lights |
-| Fireflies | Thousands of fireflies blink in waves over a still lake |
+| Fireflies | Fireflies blink in waves over a still lake, under the Milky Way |
 | Silk | Folds of silk drift past one another, with a gold thread along some edges |
 
 They are drawn live by your graphics card, so there are no video files to

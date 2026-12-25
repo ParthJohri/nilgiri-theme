@@ -19,13 +19,14 @@ import {SwitcherPopup} from 'resource:///org/gnome/shell/ui/switcherPopup.js';
 
 import {createShader, readText} from './shader.js';
 
-// veil: how much the background is evened out for text on top.
+// veil: how much the background is evened out for what sits on top, for
+//       light and for dark glass.
 // blur: radius in pixels at the solid and at the clear end of the slider.
 const KINDS = {
-    dock: {veil: 0.42, lens: 1.0, shadow: 0.24, blur: [40, 5]},
-    menu: {veil: 1.0, lens: 1.0, shadow: 0.24, blur: [60, 12]},
-    popup: {veil: 1.0, lens: 1.0, shadow: 0.24, blur: [56, 12]},
-    bar: {veil: 1.0, lens: 0.3, shadow: 0.06, blur: [48, 14], rim: 0.25, strip: true},
+    dock: {veil: [0.56, 0.76], lens: 1.0, shadow: 0.24, blur: [40, 5]},
+    menu: {veil: [1, 1], lens: 1.0, shadow: 0.24, blur: [60, 12]},
+    popup: {veil: [1, 1], lens: 1.0, shadow: 0.24, blur: [56, 12]},
+    bar: {veil: [1, 1], lens: 0.3, shadow: 0.06, blur: [48, 14], rim: 0.25, strip: true},
 };
 const MARGIN = 32; // room around a pane for its shadow, in interface pixels
 
@@ -281,7 +282,7 @@ const GlassPane = GObject.registerClass({
         this._shader.uniform('u_texel', 1 / Math.max(this.get_resource_scale(), 1));
         this._shader.uniform('u_dark', this._dark);
         this._shader.uniform('u_clear', this._clarity);
-        this._shader.uniform('u_veil', kind.veil);
+        this._shader.uniform('u_veil', kind.veil[this._dark]);
         this._shader.uniform('u_lens', kind.lens);
         this._shader.uniform('u_rim', kind.rim ?? 1);
         this._shader.uniform('u_shadow', kind.shadow * (this._dark ? 1.6 : 1));
@@ -329,6 +330,7 @@ export class Glass {
         this._settings = settings;
         this._shaderText = readText(`${extension.path}/glass.frag`);
         this._panes = new Map(); // anchor -> pane
+        this._hosts = new Map(); // background of a dock -> that dock
         this._injections = new InjectionManager();
     }
 
@@ -408,6 +410,7 @@ export class Glass {
         for (const pane of [...this._panes.values()])
             pane.discard();
         this._panes.clear();
+        this._hosts.clear();
     }
 
     // Glass is decoration. If GNOME changes something underneath, the menu
@@ -449,12 +452,15 @@ export class Glass {
             pane = new GlassPane(kind, this._shaderText);
             pane.fixed = monitor !== null;
             this._panes.set(anchor, pane);
+            if (kind === 'dock')
+                this._hosts.set(anchor, host);
             pane.connect('destroy', () => {
                 this._panes.delete(anchor);
                 if (!pane.anchorGone) {
                     anchor.disconnectObject(pane);
                     this._undress(anchor);
                 }
+                this._hosts.delete(anchor);
             });
             anchor.connectObject(
                 'destroy', () => {
@@ -481,8 +487,11 @@ export class Glass {
     }
 
     _undress(anchor) {
-        anchor.remove_style_class_name('nilgiri-glass');
-        anchor.remove_style_class_name('nilgiri-glass-dark');
+        for (const actor of [anchor, this._hosts.get(anchor)]) {
+            actor?.remove_style_class_name('nilgiri-glass');
+            actor?.remove_style_class_name('nilgiri-glass-dark');
+            actor?.remove_style_class_name('nilgiri-glass-dock');
+        }
     }
 
     // Light text means the surface wants dark glass, whatever the theme.
@@ -492,11 +501,17 @@ export class Glass {
             return;
         const {red, green, blue} = node.get_foreground_color();
         const dark = red * 0.299 + green * 0.587 + blue * 0.114 > 140 ? 1 : 0;
-        if (dark !== (anchor.has_style_class_name('nilgiri-glass-dark') ? 1 : 0)) {
+        // The dock's buttons are next to its background, not inside it, so
+        // the dock as a whole is told as well.
+        const dock = this._hosts.get(anchor);
+        dock?.add_style_class_name('nilgiri-glass-dock');
+        for (const actor of [anchor, dock]) {
+            if (!actor || dark === (actor.has_style_class_name('nilgiri-glass-dark') ? 1 : 0))
+                continue;
             if (dark)
-                anchor.add_style_class_name('nilgiri-glass-dark');
+                actor.add_style_class_name('nilgiri-glass-dark');
             else
-                anchor.remove_style_class_name('nilgiri-glass-dark');
+                actor.remove_style_class_name('nilgiri-glass-dark');
         }
         pane.setLook({
             dark,

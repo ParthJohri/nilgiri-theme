@@ -47,6 +47,14 @@
 .nilgiri-glass .quick-toggle:checked:active, .nilgiri-glass .quick-toggle-has-menu .quick-toggle-menu-button:checked:active { background-color: #275D9C; }
 .nilgiri-glass .background-apps-quick-toggle { background-color: transparent; }
 
+/* The dock's own marks, strong enough for whatever lies beneath it. */
+.nilgiri-glass-dock .dash-item-container .show-apps .overview-icon { color: #1F2533; }
+.nilgiri-glass-dock .dash-item-container .app-grid-running-dot, .nilgiri-glass-dock .dash-item-container .app-well-app-running-dot { background-color: #122646; }
+.nilgiri-glass-dock .dash-separator { background: rgba(31, 37, 51, 0.34); }
+.nilgiri-glass-dock.nilgiri-glass-dark .dash-item-container .show-apps .overview-icon { color: #E7EBF3; }
+.nilgiri-glass-dock.nilgiri-glass-dark .dash-item-container .app-grid-running-dot, .nilgiri-glass-dock.nilgiri-glass-dark .dash-item-container .app-well-app-running-dot { background-color: #CFE3FA; }
+.nilgiri-glass-dock.nilgiri-glass-dark .dash-separator { background: rgba(231, 235, 243, 0.34); }
+
 /* ---- Screensaver ------------------------------------------------------ */
 .nilgiri-saver { background-color: #000000; }
 .nilgiri-saver-clock { color: rgba(255, 255, 255, 0.94); text-shadow: 0 1px 14px rgba(6, 12, 28, 0.42); }
