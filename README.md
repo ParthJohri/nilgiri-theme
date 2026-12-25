@@ -39,7 +39,7 @@ Screensavers*, or run `gnome-extensions prefs nilgiri@parthjohri.github.io`.
 
 ## Install
 
-1. Download the zip from [Releases](https://github.com/ParthJohri/nilgiri-theme/releases) and extract it.
+1. Download [the latest zip](https://github.com/ParthJohri/nilgiri-theme/archive/refs/heads/main.zip) and extract it.
 2. Open a terminal in the extracted folder and run:
 
    ```bash
@@ -70,6 +70,12 @@ the screensavers and the new font appear after that.
 | 24.04 LTS | 46 |
 | 26.04 LTS | 50 |
 | 26.10 | 51 |
+
+So far it has been checked on virtual desktops, not on a real graphics card. If the
+glass or the screensavers stutter on your computer, please
+[open an issue](https://github.com/ParthJohri/nilgiri-theme/issues) with your Ubuntu
+version and graphics card. To install without them, run
+`bash install.sh --no-glass --no-screensaver`.
 
 Nilgiri does not replace Ubuntu's stylesheets. It layers a small set of rules on
 top of them, so parts it does not mention keep working after an update.

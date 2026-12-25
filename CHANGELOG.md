@@ -12,4 +12,4 @@ First release.
 - Matching colours in Text Editor and in the Ptyxis terminal
 - Follows Ubuntu's Dark Style switch
 - Installer that remembers your old settings and restores them on uninstall
-- Checked on Ubuntu 24.04, 26.04 and 26.10
+- Checked on virtual desktops with Ubuntu 24.04, 26.04 and 26.10

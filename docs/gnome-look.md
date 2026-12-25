@@ -10,7 +10,7 @@
 
 **Images:** docs/light.jpg, docs/dark.jpg, docs/screensavers.jpg, docs/overview.jpg
 
-**File:** the zip from the GitHub release
+**File:** the zip from GitHub (Code, then Download ZIP)
 
 **Tags:** ubuntu, gnome, gtk4, libadwaita, gnome-shell, icons, light, dark, dock, glass, blur, screensaver, blue, minimal
 
@@ -30,7 +30,8 @@ terminal colours.
 Install: extract the zip, open a terminal in the folder, run: bash install.sh
 Undo everything: bash install.sh --uninstall
 
-Checked on Ubuntu 24.04 LTS (GNOME 46), 26.04 LTS (GNOME 50) and 26.10 (GNOME 51).
+Checked on virtual desktops with Ubuntu 24.04 LTS (GNOME 46), 26.04 LTS (GNOME 50)
+and 26.10 (GNOME 51).
 Snap and Flatpak apps keep their own look, and brand icons keep their own artwork.
 
 Problems or ideas: please open an issue on GitHub with your Ubuntu version and a screenshot.
