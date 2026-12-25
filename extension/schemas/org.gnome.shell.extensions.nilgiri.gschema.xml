@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.nilgiri" path="/org/gnome/shell/extensions/nilgiri/">
+    <key name="glass-enabled" type="b">
+      <default>true</default>
+      <summary>Use glass for the dock, top bar and menus</summary>
+    </key>
+    <key name="glass-clarity" type="d">
+      <range min="0.0" max="1.0"/>
+      <default>0.6</default>
+      <summary>How clear the glass is, from 0 (solid) to 1 (clear)</summary>
+    </key>
+    <key name="saver-enabled" type="b">
+      <default>true</default>
+      <summary>Show a screensaver when the computer is not being used</summary>
+    </key>
+    <key name="saver-scene" type="s">
+      <choices>
+        <choice value="flight"/>
+        <choice value="monsoon"/>
+        <choice value="fireflies"/>
+        <choice value="silk"/>
+        <choice value="shuffle"/>
+      </choices>
+      <default>'flight'</default>
+      <summary>Which screensaver to show</summary>
+    </key>
+    <key name="saver-delay" type="u">
+      <range min="30" max="7200"/>
+      <default>180</default>
+      <summary>Seconds without input before the screensaver starts</summary>
+      <description>If the screen is set to blank earlier than this, the screensaver starts shortly before that.</description>
+    </key>
+    <key name="saver-duration" type="u">
+      <range min="60" max="14400"/>
+      <default>600</default>
+      <summary>Seconds the screensaver runs before the screen may turn off</summary>
+    </key>
+    <key name="saver-clock" type="b">
+      <default>true</default>
+      <summary>Show the time on the screensaver</summary>
+    </key>
+    <key name="saver-on-battery" type="b">
+      <default>true</default>
+      <summary>Also run on battery power</summary>
+    </key>
+    <key name="preview" type="s">
+      <default>''</default>
+      <summary>Name of a scene to show right now</summary>
+      <description>Set by the settings window and cleared again at once.</description>
+    </key>
+    <key name="allow-software-rendering" type="b">
+      <default>false</default>
+      <summary>Run the effects even without graphics acceleration</summary>
+    </key>
+    <key name="software-rendering" type="b">
+      <default>false</default>
+      <summary>Whether this session runs without graphics acceleration</summary>
+      <description>Written by the extension so the settings window can explain why effects are off.</description>
+    </key>
+  </schema>
+</schemalist>

@@ -6,6 +6,8 @@ First release.
 
 - Light and dark styles for GTK 3, GTK 4 and libadwaita apps, and for GNOME Shell
 - Left window buttons, floating bottom dock, day and night wallpapers
+- Glass dock, top bar, menus and notifications, with a slider from solid to clear
+- Four animated screensavers: Ridge Flight, Monsoon Window, Fireflies and Silk
 - Original app and folder icons, and the Inter typeface
 - Matching colours in Text Editor and in the Ptyxis terminal
 - Follows Ubuntu's Dark Style switch

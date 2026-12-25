@@ -130,7 +130,7 @@ stage { color: #1F2533; }
 .dash-label, .window-caption, .screenshot-ui-tooltip { color: #FFFFFF; background-color: #263147; border: 1px solid rgba(231, 235, 243, 0.14); border-radius: 9px; }
 .osd-window, .switcher-list { color: #E7EBF3; background-color: #263147; border: 1px solid rgba(231, 235, 243, 0.12); }
 .switcher-list { border-radius: 22px; }
-.switcher-list .item-box { border-radius: 14px; }
+.switcher-list .item-box { background-color: transparent; border-radius: 14px; }
 .switcher-list .item-box:selected { background-color: rgba(231, 235, 243, 0.18); }
 
 /* ---- Overview --------------------------------------------------------- */
@@ -182,6 +182,10 @@ stage { color: #1F2533; }
 #dashtodockContainer .dash-item-container .show-apps .overview-icon { color: #586174; }
 #dashtodockContainer:overview .dash-item-container .show-apps .overview-icon { color: #E7EBF3; }
 #dashtodockContainer .dash-item-container .overview-tile .overview-icon, #dashtodockContainer .dash-item-container .show-apps .overview-icon { border-radius: 13px; }
+/* The highlight belongs to the icon, not to the whole column around it. */
+#dashtodockContainer .dash-item-container .overview-tile, #dashtodockContainer .dash-item-container .overview-tile:hover,
+#dashtodockContainer .dash-item-container .overview-tile:focus, #dashtodockContainer .dash-item-container .overview-tile:selected,
+#dashtodockContainer .dash-item-container .overview-tile:active, #dashtodockContainer .dash-item-container .overview-tile:checked { background-color: transparent; }
 #dashtodockContainer .dash-item-container .overview-tile:hover .overview-icon,
 #dashtodockContainer .dash-item-container .show-apps:hover .overview-icon { background-color: rgba(31, 37, 51, 0.11); }
 #dashtodockContainer .dash-item-container .overview-tile.focused .overview-icon { background-color: transparent; }

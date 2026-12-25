@@ -10,7 +10,10 @@ Change any colour in src/palette.json, then run this again.
 import json
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -124,6 +127,23 @@ def outputs():
     return out
 
 
+def check_addon():
+    """The add-on ships its settings in compiled form. Make sure they are current."""
+    folder = ROOT / "extension" / "schemas"
+    if not shutil.which("glib-compile-schemas"):
+        return
+    with tempfile.TemporaryDirectory() as fresh:
+        subprocess.run(["glib-compile-schemas", "--strict", f"--targetdir={fresh}", folder], check=True)
+        new = (pathlib.Path(fresh) / "gschemas.compiled").read_bytes()
+    compiled = folder / "gschemas.compiled"
+    if compiled.exists() and compiled.read_bytes() == new:
+        return
+    if "--check" in sys.argv:
+        sys.exit("Out of date, run python3 build.py:\n  extension/schemas/gschemas.compiled")
+    compiled.write_bytes(new)
+    print("wrote", compiled.relative_to(ROOT))
+
+
 def dist():
     """Pack the project as one zip that people can unpack and install from."""
     name = f"{PALETTE['name'].lower()}-theme-{PALETTE['version']}"
@@ -142,6 +162,7 @@ def dist():
 
 def main():
     check_contrast()
+    check_addon()
     stale = []
     for rel, text in outputs().items():
         path = ROOT / rel

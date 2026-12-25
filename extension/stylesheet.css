@@ -1,0 +1,54 @@
+/* Surfaces that have a glass pane behind them give up their own background.
+ * The pane draws the fill, the rim and the shadow. */
+.nilgiri-glass { background: transparent; background-color: transparent; border-color: transparent; box-shadow: none; }
+#panel.nilgiri-glass { background-color: transparent !important; box-shadow: none !important; }
+.notification-banner.nilgiri-glass:hover { background-color: rgba(255, 255, 255, 0.16); }
+.notification-banner.nilgiri-glass.nilgiri-glass-dark:hover { background-color: rgba(255, 255, 255, 0.06); }
+
+/* Controls on glass are tinted instead of solid. */
+.nilgiri-glass .quick-toggle, .nilgiri-glass .quick-toggle-has-menu .quick-toggle-menu-button,
+.nilgiri-glass.quick-settings .icon-button, .nilgiri-glass .message-list-clear-button { background-color: rgba(28, 46, 88, 0.095); }
+.nilgiri-glass .quick-toggle:hover, .nilgiri-glass .quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.nilgiri-glass.quick-settings .icon-button:hover, .nilgiri-glass .message-list-clear-button:hover { background-color: rgba(28, 46, 88, 0.150); }
+.nilgiri-glass .quick-toggle:active, .nilgiri-glass .quick-toggle-has-menu .quick-toggle-menu-button:active,
+.nilgiri-glass.quick-settings .icon-button:active, .nilgiri-glass .message-list-clear-button:active { background-color: rgba(28, 46, 88, 0.210); }
+.nilgiri-glass .message, .nilgiri-glass .events-button, .nilgiri-glass .world-clocks-button, .nilgiri-glass .weather-button { background-color: rgba(255, 255, 255, 0.42); }
+.nilgiri-glass .message:hover, .nilgiri-glass .events-button:hover, .nilgiri-glass .world-clocks-button:hover, .nilgiri-glass .weather-button:hover { background-color: rgba(255, 255, 255, 0.62); }
+
+.nilgiri-glass-dark .quick-toggle, .nilgiri-glass-dark .quick-toggle-has-menu .quick-toggle-menu-button,
+.nilgiri-glass-dark.quick-settings .icon-button, .nilgiri-glass-dark .message-list-clear-button { background-color: rgba(231, 235, 243, 0.125); }
+.nilgiri-glass-dark .quick-toggle:hover, .nilgiri-glass-dark .quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.nilgiri-glass-dark.quick-settings .icon-button:hover, .nilgiri-glass-dark .message-list-clear-button:hover { background-color: rgba(231, 235, 243, 0.185); }
+.nilgiri-glass-dark .quick-toggle:active, .nilgiri-glass-dark .quick-toggle-has-menu .quick-toggle-menu-button:active,
+.nilgiri-glass-dark.quick-settings .icon-button:active, .nilgiri-glass-dark .message-list-clear-button:active { background-color: rgba(231, 235, 243, 0.240); }
+.nilgiri-glass-dark .message, .nilgiri-glass-dark .events-button, .nilgiri-glass-dark .world-clocks-button, .nilgiri-glass-dark .weather-button { background-color: rgba(231, 235, 243, 0.075); }
+.nilgiri-glass-dark .message:hover, .nilgiri-glass-dark .events-button:hover, .nilgiri-glass-dark .world-clocks-button:hover, .nilgiri-glass-dark .weather-button:hover { background-color: rgba(231, 235, 243, 0.120); }
+
+/* Quieter text is a little stronger here than on a solid menu, so it stays
+ * readable over any background, at every slider position. */
+.nilgiri-glass .message .message-header, .nilgiri-glass .message .message-header .message-header-content .event-time,
+.nilgiri-glass .events-button .events-box .events-title, .nilgiri-glass .world-clocks-button .world-clocks-header,
+.nilgiri-glass .weather-button .weather-box .weather-header-box .weather-header, .nilgiri-glass .message-list .message-list-placeholder,
+.nilgiri-glass .calendar .calendar-day-heading, .nilgiri-glass .calendar .calendar-day.calendar-weekend,
+.nilgiri-glass .datemenu-today-button:insensitive, .nilgiri-glass .message-list-controls .message-list-clear-button:insensitive,
+.nilgiri-glass .popup-menu-item:insensitive { color: #394256; }
+.nilgiri-glass .calendar .calendar-day.calendar-other-month { color: rgba(57, 66, 86, 0.62); }
+.nilgiri-glass-dark .message .message-header, .nilgiri-glass-dark .message .message-header .message-header-content .event-time,
+.nilgiri-glass-dark .events-button .events-box .events-title, .nilgiri-glass-dark .world-clocks-button .world-clocks-header,
+.nilgiri-glass-dark .weather-button .weather-box .weather-header-box .weather-header, .nilgiri-glass-dark .message-list .message-list-placeholder,
+.nilgiri-glass-dark .calendar .calendar-day-heading, .nilgiri-glass-dark .calendar .calendar-day.calendar-weekend,
+.nilgiri-glass-dark .datemenu-today-button:insensitive, .nilgiri-glass-dark .message-list-controls .message-list-clear-button:insensitive,
+.nilgiri-glass-dark .popup-menu-item:insensitive { color: #CFD6E4; }
+.nilgiri-glass-dark .calendar .calendar-day.calendar-other-month { color: rgba(207, 214, 228, 0.55); }
+
+/* Switched-on controls keep the accent colour in every state. */
+.nilgiri-glass .quick-toggle:checked, .nilgiri-glass .quick-toggle-has-menu .quick-toggle-menu-button:checked { background-color: #2F6DB5; }
+.nilgiri-glass .quick-toggle:checked:hover, .nilgiri-glass .quick-toggle-has-menu .quick-toggle-menu-button:checked:hover { background-color: #3A7AC4; }
+.nilgiri-glass .quick-toggle:checked:active, .nilgiri-glass .quick-toggle-has-menu .quick-toggle-menu-button:checked:active { background-color: #275D9C; }
+.nilgiri-glass .background-apps-quick-toggle { background-color: transparent; }
+
+/* ---- Screensaver ------------------------------------------------------ */
+.nilgiri-saver { background-color: #000000; }
+.nilgiri-saver-clock { color: rgba(255, 255, 255, 0.94); text-shadow: 0 1px 14px rgba(6, 12, 28, 0.42); }
+.nilgiri-saver-time { font-size: 62pt; font-weight: 300; font-feature-settings: "tnum"; }
+.nilgiri-saver-date { font-size: 15pt; font-weight: 500; padding-left: 5px; }

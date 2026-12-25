@@ -5,7 +5,7 @@ set -euo pipefail
 
 usage() {
   cat <<'TXT'
-Usage: ./install.sh [options]
+Usage: bash install.sh [options]
 
   (no options)     install and apply, matching your current light or dark mode
   --light          install and apply the light version
@@ -14,6 +14,8 @@ Usage: ./install.sh [options]
   --no-wallpaper   keep your wallpaper
   --no-icons       keep your icons
   --no-font        keep your font
+  --no-glass       keep the dock, top bar and menus solid
+  --no-screensaver do not add the animated screensavers
   --yes            do not ask questions
   --uninstall      remove the theme and put your old settings back
   --help           show this help
@@ -31,6 +33,8 @@ APPLIED=$STATE/settings-applied.txt
 GTK4=$CONFIG/gtk-4.0
 AUTOSTART=$CONFIG/autostart/$ID-sync.desktop
 EXT=user-theme@gnome-shell-extensions.gcampax.github.com
+ADDON=nilgiri@parthjohri.github.io
+ADDON_DIR=$DATA/gnome-shell/extensions/$ADDON
 
 UI=org.gnome.desktop.interface
 WM=org.gnome.desktop.wm.preferences
@@ -41,7 +45,7 @@ DOCK=org.gnome.shell.extensions.dash-to-dock
 EDITOR_APP=org.gnome.TextEditor
 TERMINAL=org.gnome.Ptyxis
 
-MODE=auto LAYOUT=1 WALLPAPER=1 ICONS=1 FONT=1 YES=0 ACTION=install
+MODE=auto LAYOUT=1 WALLPAPER=1 ICONS=1 FONT=1 GLASS=1 SAVER=1 YES=0 ACTION=install
 for arg in "$@"; do
   case $arg in
     --light) MODE=light ;;
@@ -50,6 +54,8 @@ for arg in "$@"; do
     --no-wallpaper) WALLPAPER=0 ;;
     --no-icons) ICONS=0 ;;
     --no-font) FONT=0 ;;
+    --no-glass) GLASS=0 ;;
+    --no-screensaver) SAVER=0 ;;
     --yes|-y) YES=1 ;;
     --uninstall) ACTION=uninstall ;;
     --help|-h) usage; exit 0 ;;
@@ -98,19 +104,42 @@ ensure_extension() {
     read -r -p "Install it now with: sudo apt install $pkg ? [Y/n] " reply
     case ${reply:-y} in [Yy]*) sudo apt-get install -y "$pkg" || true ;; esac
   fi
-  extension_present || { say "Skipped. Later, run: sudo apt install $pkg   then run ./install.sh again."; return 1; }
+  extension_present || { say "Skipped. Later, run: sudo apt install $pkg   then run: bash install.sh."; return 1; }
 }
 
 enable_extension() {
   local list
   list=$(gsettings get $SHELL_SCHEMA enabled-extensions)
-  case $list in *"'$EXT'"*) return 0 ;; esac
+  case $list in *"'$1'"*) return 0 ;; esac
   remember $SHELL_SCHEMA enabled-extensions
   case $list in
-    "@as []"|"[]") list="['$EXT']" ;;
-    *) list="${list%]}, '$EXT']" ;;
+    "@as []"|"[]") list="['$1']" ;;
+    *) list="${list%]}, '$1']" ;;
   esac
   gsettings set $SHELL_SCHEMA enabled-extensions "$list"
+}
+
+# Glass and screensavers are drawn by a small GNOME add-on that comes with the theme.
+addon_supported() {
+  local version
+  version=$(gnome-shell --version 2>/dev/null | grep -o '[0-9]*' | head -n1) || true
+  grep '"shell-version"' "$HERE/extension/metadata.json" | grep -q "\"${version:-none}\""
+}
+addon_setting() { gsettings --schemadir "$ADDON_DIR/schemas" set org.gnome.shell.extensions.nilgiri "$1" "$2"; }
+
+install_addon() {
+  if [ "$GLASS$SAVER" = 00 ]; then return 1; fi
+  if ! addon_supported; then
+    say "Glass and screensavers were skipped: they do not support this GNOME version yet."
+    return 1
+  fi
+  # Start from a clean folder so files from an older version do not linger.
+  rm -rf "${ADDON_DIR:?}"
+  mkdir -p "$ADDON_DIR"
+  cp -r "$HERE"/extension/. "$ADDON_DIR/"
+  if [ "$GLASS" -eq 1 ]; then addon_setting glass-enabled true; else addon_setting glass-enabled false; fi
+  if [ "$SAVER" -eq 1 ]; then addon_setting saver-enabled true; else addon_setting saver-enabled false; fi
+  enable_extension "$ADDON"
 }
 
 # GTK 4.20 (Ubuntu 25.10 and newer) switches light/dark inside one file.
@@ -200,9 +229,13 @@ install_theme() {
   local relogin=0
   if ensure_extension; then
     lists "$(gnome-extensions list 2>/dev/null || true)" "$EXT" || relogin=1
-    enable_extension
+    enable_extension "$EXT"
     change $SHELL_THEME name "$theme"
   fi
+
+  # GNOME reads an add-on's code only at login, also when it is an update.
+  local addon=0
+  if install_addon; then addon=1 relogin=1; fi
 
   # Small helper: keeps older apps and the top bar in step with the Dark Style switch.
   cp "$HERE/nilgiri-sync" "$STATE/nilgiri-sync"
@@ -214,8 +247,14 @@ install_theme() {
 
   say ""
   say "$theme is on. Reopen any app that was already running."
-  [ "$relogin$newfont" = 00 ] || say "Log out and back in once so the top bar and dock pick everything up."
-  say "To undo everything: ./install.sh --uninstall"
+  if [ "$relogin$newfont" != 00 ]; then say "Log out and back in once so the top bar and dock pick everything up."; fi
+  if [ "$addon" -eq 1 ]; then
+    say "Glass and screensaver settings: open the Extensions app, or run: gnome-extensions prefs $ADDON"
+    if [ "$(gsettings get $SHELL_SCHEMA disable-user-extensions 2>/dev/null)" = true ]; then
+      say "Extensions are switched off on this computer. Glass and screensavers need them switched on."
+    fi
+  fi
+  say "To undo everything: bash install.sh --uninstall"
 }
 
 stop_sync() {
@@ -235,9 +274,13 @@ uninstall_theme() {
     while read -r schema key value; do
       has_key "$schema" "$key" || continue
       if [ "$schema $key" = "$SHELL_SCHEMA enabled-extensions" ]; then
-        # Only take our extension back out; keep any you enabled since.
-        local list
-        list=$(gsettings get "$schema" "$key" | sed "s/, '$EXT'//; s/'$EXT', //; s/\['$EXT'\]/@as []/")
+        # Only take out what we added; keep any you had or enabled since.
+        local list id
+        list=$(gsettings get "$schema" "$key")
+        for id in "$EXT" "$ADDON"; do
+          case $value in *"'$id'"*) continue ;; esac
+          list=$(printf '%s' "$list" | sed "s/, '$id'//; s/'$id', //; s/\['$id'\]/@as []/")
+        done
         gsettings reset "$schema" "$key"
         [ "$(gsettings get "$schema" "$key")" = "$list" ] || gsettings set "$schema" "$key" "$list"
         continue
@@ -247,6 +290,10 @@ uninstall_theme() {
       [ "$(gsettings get "$schema" "$key")" = "$value" ] || gsettings set "$schema" "$key" "$value"
     done < "$BACKUP"
   fi
+  # The add-on is switched off by now, so it cannot write its settings again.
+  if [ -d "$ADDON_DIR/schemas" ]; then
+    gsettings --schemadir "$ADDON_DIR/schemas" reset-recursively org.gnome.shell.extensions.nilgiri 2>/dev/null || true
+  fi
   if [ -f "$GTK4/gtk.css" ]; then
     sed -i "\|^@import url(\"$ID.css\");\$|d" "$GTK4/gtk.css"
     [ -s "$GTK4/gtk.css" ] || rm -f "$GTK4/gtk.css"
@@ -255,7 +302,7 @@ uninstall_theme() {
   rm -f "$GTK4/$ID.css" "$AUTOSTART" "$DATA/gtksourceview-5/styles/$ID.xml" "$DATA/gtksourceview-5/styles/$ID-dark.xml" \
     "$DATA/$TERMINAL/palettes/$ID.palette"
   rm -rf "${DATA:?}/themes/$NAME" "${DATA:?}/themes/$NAME-Dark" "${DATA:?}/icons/$NAME" "${DATA:?}/fonts/$ID" \
-    "${DATA:?}/backgrounds/$ID" "${DATA:?}/$ID"
+    "${DATA:?}/backgrounds/$ID" "${DATA:?}/$ID" "${ADDON_DIR:?}"
   say "$NAME is removed. Reopen any app that was already running."
 }
 
