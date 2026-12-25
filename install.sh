@@ -290,7 +290,15 @@ uninstall_theme() {
       [ "$(gsettings get "$schema" "$key")" = "$value" ] || gsettings set "$schema" "$key" "$value"
     done < "$BACKUP"
   fi
-  # The add-on is switched off by now, so it cannot write its settings again.
+  # Give GNOME a moment to switch the add-on off before its files go away.
+  if [ -d "$ADDON_DIR" ]; then
+    local tries=0 state
+    while [ $tries -lt 15 ]; do
+      state=$(gnome-extensions info "$ADDON" 2>/dev/null) || break
+      case $state in *ACTIVE*|*DEACTIVATING*) case $state in *INACTIVE*) break ;; esac ;; *) break ;; esac
+      sleep 0.2; tries=$((tries + 1))
+    done
+  fi
   if [ -d "$ADDON_DIR/schemas" ]; then
     gsettings --schemadir "$ADDON_DIR/schemas" reset-recursively org.gnome.shell.extensions.nilgiri 2>/dev/null || true
   fi

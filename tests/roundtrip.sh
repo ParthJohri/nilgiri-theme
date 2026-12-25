@@ -8,11 +8,11 @@ work=$(mktemp -d)
 dconf dump / > "$work/before"
 for i in $(seq "$rounds"); do
   mode=$([ $((i % 2)) -eq 0 ] && echo --dark || echo --light)
-  ./install.sh --yes "$mode" > /dev/null
+  bash install.sh --yes "$mode" > /dev/null
   [ "$(gsettings get org.gnome.desktop.wm.preferences button-layout)" = "'close,minimize,maximize:'" ]
-  ./install.sh --yes > /dev/null      # installing twice must not lose the first backup
+  bash install.sh --yes > /dev/null      # installing twice must not lose the first backup
   sleep 2                             # let the desktop finish switching the add-on on
-  ./install.sh --uninstall > /dev/null
+  bash install.sh --uninstall > /dev/null
   dconf dump / > "$work/after"
   diff "$work/before" "$work/after" > "$work/diff" || { echo "round $i $mode: settings differ"; cat "$work/diff"; exit 1; }
   for left in ~/.local/share/themes/Nilgiri ~/.local/share/icons/Nilgiri ~/.local/share/fonts/nilgiri \
