@@ -16,13 +16,13 @@
     </key>
     <key name="saver-scene" type="s">
       <choices>
-        <choice value="flight"/>
-        <choice value="monsoon"/>
-        <choice value="fireflies"/>
-        <choice value="silk"/>
+        <choice value="hills"/>
+        <choice value="peaks"/>
+        <choice value="atolls"/>
+        <choice value="orbit"/>
         <choice value="shuffle"/>
       </choices>
-      <default>'flight'</default>
+      <default>'shuffle'</default>
       <summary>Which screensaver to show</summary>
     </key>
     <key name="saver-delay" type="u">

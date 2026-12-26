@@ -35,6 +35,11 @@ function shaderClass(name, declarations, code) {
                 return snippet;
             }
 
+            vfunc_paint_target(...args) {
+                attachMaps(this);
+                super.vfunc_paint_target(...args);
+            }
+
             uniform(key, ...values) {
                 this.set_uniform_float(key, values.length, values);
             }
@@ -43,6 +48,11 @@ function shaderClass(name, declarations, code) {
         klass = GObject.registerClass(info, class extends Shell.GLSLEffect {
             vfunc_build_pipeline() {
                 this.add_glsl_snippet(FRAGMENT, declarations, code, true);
+            }
+
+            vfunc_paint_target(...args) {
+                attachMaps(this);
+                super.vfunc_paint_target(...args);
             }
 
             uniform(key, ...values) {
@@ -57,10 +67,30 @@ function shaderClass(name, declarations, code) {
     return klass;
 }
 
+// Extra pictures for a shader: [uniform, texture, [smaller, larger, edge]].
+// GNOME makes the pipeline just before it draws the first picture.
+function attachMaps(shader) {
+    const pipeline = shader.get_pipeline();
+    if (!pipeline || pipeline === shader._attached)
+        return;
+    shader._attached = pipeline;
+    shader.maps.forEach(([name, texture, [smaller, larger, edge]], i) => {
+        const layer = i + 1;
+        pipeline.set_layer_texture(layer, texture);
+        pipeline.set_layer_filters(layer, smaller, larger);
+        pipeline.set_layer_wrap_mode(layer, edge);
+        const place = pipeline.get_uniform_location(name);
+        if (place >= 0)
+            pipeline.set_uniform_1i(place, layer);
+    });
+}
+
 // `body` has to define vec4 picture(vec2 uv), with uv from 0 to 1, y pointing
 // down and premultiplied alpha in the result.
-export function createShader(name, body) {
+export function createShader(name, body, maps = []) {
     const klass = shaderClass(name, body,
         'cogl_color_out = picture(cogl_tex_coord_in[0].xy) * cogl_color_in.a;');
-    return new klass();
+    const shader = new klass();
+    shader.maps = maps;
+    return shader;
 }

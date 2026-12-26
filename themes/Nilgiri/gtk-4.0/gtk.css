@@ -1,4 +1,4 @@
-/* Nilgiri 0.1.0 - GTK 4 apps that do not use libadwaita
+/* Nilgiri 0.2.0 - GTK 4 apps that do not use libadwaita
  * Built from src/ by build.py. Edit src/ and rebuild instead of this file.
  * Layers on the default stylesheet that ships inside GTK 4 itself. */
 @import url("resource:///org/gtk/libgtk/theme/Default/Default-light.css");

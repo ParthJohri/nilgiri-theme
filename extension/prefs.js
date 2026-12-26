@@ -8,11 +8,11 @@ import Gtk from 'gi://Gtk';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 const SCENES = [
-    ['flight', 'Ridge Flight', 'Lifts off from the wallpaper'],
-    ['monsoon', 'Monsoon Window', 'Rain on the glass, town lights behind'],
-    ['fireflies', 'Fireflies', 'A lake at night, blinking in waves'],
-    ['silk', 'Silk', 'Slow folds with a gold thread'],
-    ['shuffle', 'Surprise Me', 'Changes every few minutes'],
+    ['shuffle', 'All Flights', 'Starts from the wallpaper, then travels on'],
+    ['hills', 'Nilgiri Hills', 'Sunrise above a sea of clouds'],
+    ['peaks', 'Kanchenjunga', 'First light on the Himalaya'],
+    ['atolls', 'Coral Atolls', 'Reefs and small clouds, Maldives'],
+    ['orbit', 'India at Night', 'From space, into the sunrise'],
 ];
 const START = [1, 2, 3, 4, 5, 10, 15, 30];
 const RUN = [5, 10, 20, 30, 60];

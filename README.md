@@ -1,10 +1,11 @@
 # Nilgiri
 
 A calm desktop theme for Ubuntu, named after the Blue Mountains of south India.
-Window buttons sit on the left, a glass dock floats at the bottom, and four
-animated screensavers take over when you step away. Everything follows the Dark
-Style switch: apps, top bar, dock and wallpaper. It comes with its own icons, the
-Inter typeface, and matching text editor and terminal colours.
+Window buttons sit on the left, a glass dock floats at the bottom, and when you
+step away, the wallpaper takes off and flies over the real Nilgiri Hills.
+Everything follows the Dark Style switch: apps, top bar, dock and wallpaper. It
+comes with its own icons, the Inter typeface, and matching text editor and
+terminal colours.
 
 ![Nilgiri in light mode](docs/light.jpg)
 ![Nilgiri in dark mode](docs/dark.jpg)
@@ -12,17 +13,25 @@ Inter typeface, and matching text editor and terminal colours.
 
 ## Screensavers
 
-![Ridge Flight, Monsoon Window, Fireflies and Silk](docs/screensavers.jpg)
+![Nilgiri Hills, Kanchenjunga, Coral Atolls and India at Night](docs/screensavers.jpg)
 
 | Scene | What you see |
 | --- | --- |
-| Ridge Flight | Your wallpaper lifts off and flies over hill after hill, from morning to a starry night |
-| Monsoon Window | Rain runs down the glass in front of a town's lights |
-| Fireflies | Fireflies blink in waves over a still lake, under the Milky Way |
-| Silk | Folds of silk drift past one another, with a gold thread along some edges |
+| Nilgiri Hills | Your wallpaper starts to move: along the edge of the hills at sunrise, above a sea of clouds |
+| Kanchenjunga | First light on the third-highest mountain on Earth |
+| Coral Atolls | Reefs, small clouds and glittering water in the Maldives |
+| India at Night | City lights seen from space, until the sun comes up |
 
-They are drawn live by your graphics card, so there are no video files to
-download. The screensaver starts after 3 minutes, runs for 10, and then lets the
+*All Flights* begins at the wallpaper and then travels from place to place. In dark
+mode, the hills and Kanchenjunga start by moonlight and end at sunrise.
+
+These are real places, made from satellite pictures and measured heights. The city
+lights and the stars are where they really are. Clouds, waves and light are
+simulated. Your graphics card draws every frame live, so the clouds are different
+each time. On slower computers the picture gets softer, so that it still moves
+smoothly.
+
+The screensaver starts after 3 minutes, runs for 10, and then lets the
 screen turn off and lock as usual. If screen lock is on, coming back after more
 than 10 seconds asks for your password. It stays away while a film is playing,
 while an app is in fullscreen, and in Power Saver mode.
@@ -107,13 +116,16 @@ python3 build.py      # rebuilds themes/, and stops if text contrast gets too lo
 bash install.sh
 ```
 
-`src/icons.py` draws the icons. The screensavers are short shader files in
-`extension/scenes/`, and `src/wallpaper.py` draws both wallpapers from the first
-frame of Ridge Flight.
+`src/icons.py` draws the icons. The screensavers live in `extension/scenes/`: three
+shaders, the maps of each place, and `flights.json` with the flight paths.
+`src/wallpaper.py` draws both wallpapers from the first moment of the Nilgiri Hills.
 
 ## License
 
-Theme, screensavers and scripts: [GPL-3.0-or-later](LICENSE). Icons and wallpapers:
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The bundled
-[Inter](https://github.com/rsms/inter) typeface keeps its own
+Theme, screensavers and scripts: [GPL-3.0-or-later](LICENSE). Icons, wallpapers and
+the maps of the scenes: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The bundled [Inter](https://github.com/rsms/inter) typeface keeps its own
 [SIL Open Font License](fonts/Inter-LICENSE.txt).
+
+The scenes use public data from Copernicus Sentinel-2, USGS, NASA, NOAA, the Earth
+Observation Group and the World Bank. [Full credits](extension/scenes/CREDITS.md).

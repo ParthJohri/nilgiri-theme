@@ -57,6 +57,6 @@
 
 /* ---- Screensaver ------------------------------------------------------ */
 .nilgiri-saver { background-color: #000000; }
-.nilgiri-saver-clock { color: rgba(255, 255, 255, 0.94); text-shadow: 0 1px 14px rgba(6, 12, 28, 0.42); }
-.nilgiri-saver-time { font-size: 62pt; font-weight: 300; font-feature-settings: "tnum"; }
-.nilgiri-saver-date { font-size: 15pt; font-weight: 500; padding-left: 5px; }
+.nilgiri-saver-clock { color: rgba(255, 255, 255, 0.95); text-shadow: 0 2px 22px rgba(8, 14, 32, 0.30); }
+.nilgiri-saver-date { font-weight: 600; }
+.nilgiri-saver-time { font-weight: 600; font-feature-settings: "tnum"; letter-spacing: -0.02em; }

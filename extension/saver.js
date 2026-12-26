@@ -11,16 +11,30 @@ import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import {createShader, readText} from './shader.js';
+import {Atlas, Flight} from './flight.js';
+import {createShader} from './shader.js';
 
-const SCENES = ['flight', 'monsoon', 'fireflies', 'silk'];
 const GRACE = 10; // seconds, the same as GNOME's own fade before it locks
-const SHUFFLE_EVERY = 150; // seconds
-const FADE_IN = 1800, FADE_OUT = 320, CROSS_FADE = 2600, GO_DARK = 3000; // milliseconds
+const FADE_IN = 2200, FADE_OUT = 420, CROSS_FADE = 4000, GO_DARK = 3000; // milliseconds
+const TAKE_OFF = 2.6, LANDING = 0.22; // seconds the camera needs to speed up and to stop
+const LOAD_AHEAD = 14; // seconds before a flight ends, the next place is loaded
+const REHEARSAL = 4; // pictures drawn before the show becomes visible
+const BEHIND_THE_CURTAIN = 1; // of 255: invisible, but GNOME still draws it
 const NUDGE = 12; // pixels the pointer may drift without waking the screen
 const INHIBIT_IDLE = 8; // GSM_INHIBITOR_FLAG_IDLE
-const QUALITY = [1, 0.75, 0.58, 0.45, 0.33, 0.25];
-const START_PIXELS = 1920 * 1200; // larger pictures start at a lower quality
+
+// How much work one second of film may be, from best to lightest: draw every
+// or every other frame, and how large the picture is before it is enlarged.
+// A steady 30 frames of a sharp picture look better than 60 of a blurred one.
+const STEPS = [
+    [1, 1], [1, 0.86], [1, 0.74], [2, 0.94], [2, 0.82], [2, 0.71],
+    [2, 0.6], [2, 0.5], [2, 0.42], [2, 0.34], [2, 0.27],
+];
+const cost = ([every, size]) => size * size / every;
+const START_PIXELS = 1920 * 1200; // larger screens start further down the list
+const CALM = 4; // seconds without trouble before a better step is tried
+const SETTLE = 1.6; // seconds of fading in, when changes are not visible yet
+const learned = new Map(); // what worked last time, for each kind of scene
 
 // Enlarges a picture smoothly. GNOME would use the nearest pixel instead.
 const ENLARGE = `
@@ -72,20 +86,14 @@ const Pace = GObject.registerClass({
     }
 });
 
-// One running scene on one monitor.
+// One flight on one monitor.
 class Scene {
-    constructor(extension, name, frame, monitor, dark) {
-        const folder = `${extension.path}/scenes`;
-        const text = `${readText(`${folder}/common.glsl`)}\n${readText(`${folder}/${name}.frag`)}
-vec4 picture(vec2 uv) { return vec4(clamp(scene(uv), 0.0, 1.0), 1.0); }`;
-
+    constructor(atlas, loaded, index, dark, weather, frame, monitor) {
+        this.flight = new Flight(loaded, index, dark);
+        this._weather = weather;
+        this.kind = loaded.renderer;
         this._monitor = monitor;
-        this._started = now();
-        // The flight always lifts off from the wallpaper. The others are
-        // never twice the same.
-        this._offset = name === 'flight' ? 0 : GLib.random_double_range(0, 600);
-        this._shader = createShader(`Scene_${name}`, text);
-        this._shader.uniform('u_night', dark ? 1 : 0);
+        this._shader = atlas.shader(loaded.renderer, loaded.textures);
         this._enlarge = createShader('Enlarge', ENLARGE);
 
         this.actor = new Clutter.Actor();
@@ -96,7 +104,7 @@ vec4 picture(vec2 uv) { return vec4(clamp(scene(uv), 0.0, 1.0), 1.0); }`;
         frame.add_child(this.actor);
     }
 
-    setQuality(quality) {
+    setSize(quality) {
         const {width, height} = this._monitor;
         const real = Math.max(this.actor.get_resource_scale(), 1);
         const buffer = Math.ceil(real);
@@ -107,11 +115,13 @@ vec4 picture(vec2 uv) { return vec4(clamp(scene(uv), 0.0, 1.0), 1.0); }`;
         this.actor.set_scale(width / w, height / h);
         this._enlarge.enabled = w !== width;
         this._enlarge.uniform('u_size', w * buffer, h * buffer);
-        this._shader.uniform('u_res', w * buffer, h * buffer);
+        this._size = [w * buffer, h * buffer];
     }
 
-    tick(time) {
-        this._shader.uniform('u_time', time - this._started + this._offset);
+    // seconds: how long this flight has been in the air.
+    draw(seconds) {
+        for (const [key, values] of Object.entries(this.flight.uniforms(seconds, this._weather + seconds, ...this._size)))
+            this._shader.uniform(key, ...values);
         this._shader.queue_repaint();
     }
 }
@@ -119,30 +129,47 @@ vec4 picture(vec2 uv) { return vec4(clamp(scene(uv), 0.0, 1.0), 1.0); }`;
 // Covers all monitors and swallows input until the user is back.
 class Show {
     constructor(extension, {scene, clock, onInput}) {
-        this._extension = extension;
-        this._shuffle = scene === 'shuffle';
-        this._name = this._shuffle ? this._pick() : scene;
+        this._atlas = new Atlas(extension);
+        // A mixed show begins where the wallpaper is, then goes anywhere.
+        this._mixed = scene === 'shuffle';
+        this._place = this._mixed ? 'hills' : scene;
+        this._visits = {};
         this._clockWanted = clock;
         this._onInput = onInput;
         this._dark = St.Settings.get().color_scheme === St.SystemColorScheme.PREFER_DARK;
         this._begun = now();
     }
 
+    // Loads the first place. Nothing is visible yet, and the desktop keeps
+    // running between the slices of work.
+    async prepare() {
+        this._first = await this._atlas.load(this._place, () => new Promise(resolve => {
+            this._timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1, () => {
+                this._timer = 0;
+                resolve();
+                return GLib.SOURCE_REMOVE;
+            });
+        }));
+        this._atlas.tidy();
+    }
+
     // Anything in here may throw. The caller then has to call destroy(),
     // which removes the cover and gives the input back in every case.
     start() {
+        this._begun = now();
         this._cover = new St.Widget({
-            name: 'nilgiriSaver', style_class: 'nilgiri-saver', reactive: true, opacity: 0,
+            name: 'nilgiriSaver', style_class: 'nilgiri-saver', reactive: true, opacity: BEHIND_THE_CURTAIN,
             width: global.stage.width, height: global.stage.height,
         });
         this._cover.connect('captured-event', (_actor, event) => this._onEvent(event));
         Main.layoutManager.uiGroup.add_child(this._cover);
         Main.layoutManager.uiGroup.set_child_above_sibling(this._cover, null);
 
-        this._level = 0;
-        const largest = Math.max(...Main.layoutManager.monitors.map(m => m.width * m.height));
-        while (this._level < QUALITY.length - 1 && largest * QUALITY[this._level] ** 2 > START_PIXELS)
-            this._level++;
+        this._pixels = Math.max(...Main.layoutManager.monitors.map(m => m.width * m.height));
+        this._step = STEPS.findIndex(step => this._pixels * cost(step) <= START_PIXELS);
+        if (this._step < 0)
+            this._step = STEPS.length - 1;
+        this._floor = 0;
 
         this._frames = Main.layoutManager.monitors.map(monitor => {
             const frame = new Clutter.Actor({
@@ -155,11 +182,19 @@ class Show {
         const {backend} = global;
         const software = !backend.is_rendering_hardware_accelerated();
         if (software)
-            this._level = QUALITY.length - 2;
+            this._step = STEPS.length - 2;
         if (software || backend.is_headless?.())
             this._cover.add_child(new Pace({width: 1, height: 1}));
 
-        this._play(this._name);
+        if (this._mixed) {
+            for (const shader of this._atlas.rehearsal(this._first.renderer)) {
+                const dot = new St.Widget({width: 1, height: 1, style: 'background-color: #000000;'});
+                dot.add_effect(shader);
+                this._frames[0].frame.add_child(dot);
+            }
+        }
+        this._flown = this._speed = this._drawn = 0;
+        this._play(this._first);
         if (this._clockWanted)
             this._addClock();
 
@@ -174,24 +209,46 @@ class Show {
 
         this._timeline.start();
         this._hideCursor();
+    }
+
+    // The first pictures take the longest: the graphics card gets to know the
+    // maps and the shaders. Only then the show becomes visible.
+    _raiseCurtain() {
+        this._begun = now();
         this._cover.ease({opacity: 255, duration: FADE_IN, mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD});
+        this._clock?.ease({opacity: 255, delay: 1200, duration: 1800, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
     }
 
     get age() {
         return now() - this._begun;
     }
 
-    _pick() {
-        const others = SCENES.filter(name => name !== this._name);
-        return others[GLib.random_int_range(0, others.length)];
+    _nextPlace() {
+        if (!this._mixed)
+            return this._place;
+        const others = Atlas.names.filter(name => name !== this._place);
+        const fewest = Math.min(...others.map(name => this._visits[name] ?? 0));
+        const fresh = others.filter(name => (this._visits[name] ?? 0) === fewest);
+        return fresh[GLib.random_int_range(0, fresh.length)];
     }
 
-    _play(name) {
-        this._changed = now();
+    // Starts a flight on every monitor, dissolving from the one before.
+    _play(loaded) {
+        this._place = loaded.name;
+        const index = this._visits[loaded.name] ?? 0;
+        this._visits[loaded.name] = index + 1;
+        this._takenOff = this._flown;
+        this._next = null;
+        // Clouds and waves are different every time. Only the first flight over
+        // the hills has to look like the wallpaper.
+        const weather = this._frames[0].scenes.length === 0 && loaded.name === 'hills' ? 0 : GLib.random_int_range(0, 20000);
+        this._recall(loaded.renderer);
+
         for (const f of this._frames) {
-            const scene = new Scene(this._extension, name, f.frame, f.monitor, this._dark);
-            scene.setQuality(QUALITY[this._level]);
-            scene.tick(now());
+            const scene = new Scene(this._atlas, loaded, index, this._dark, weather, f.frame, f.monitor);
+            scene.since = this._flown;
+            scene.setSize(STEPS[this._step][1]);
+            scene.draw(0);
             const old = [...f.scenes];
             f.scenes.push(scene);
             if (this._clock?.get_parent() === f.frame)
@@ -206,6 +263,8 @@ class Show {
                 onComplete: () => {
                     f.scenes = f.scenes.filter(s => !old.includes(s));
                     old.forEach(s => s.actor.destroy());
+                    if (this._frames.every(({scenes}) => scenes.length === 1))
+                        this._atlas.keepOnly(this._place);
                 },
             });
         }
@@ -215,45 +274,113 @@ class Show {
         try {
             this._draw();
         } catch (e) {
-            console.warn(`Nilgiri: the screensaver stopped: ${e.message}`);
+            console.warn(`Nilgiri: the screensaver stopped: ${e.message}\n${e.stack}`);
             this._leave();
         }
     }
 
     _draw() {
-        const time = now();
-        for (const {scenes} of this._frames)
-            scenes.forEach(scene => scene.tick(time));
+        // The timeline knows when a frame will be on the screen, which makes
+        // the motion more even than looking at a clock.
+        const time = this._timeline.get_elapsed_time() / 1000;
+        const passed = Math.max(0, Math.min(0.25, time - (this._lastTime ?? time)));
+        this._lastTime = time;
+        // The camera waits until the curtain rises. It stays down if the user
+        // came back in the meantime.
+        if (!this._landing && this._drawn < REHEARSAL && ++this._drawn === REHEARSAL)
+            this._raiseCurtain();
+        const wanted = this._landing ? 0 : 1;
+        if (this._drawn === REHEARSAL)
+            this._speed += (wanted - this._speed) * (1 - Math.exp(-passed / (this._landing ? LANDING : TAKE_OFF)));
+        this._flown += passed * this._speed;
 
-        if (this._shuffle && time - this._changed > SHUFFLE_EVERY) {
-            this._name = this._pick();
-            this._play(this._name);
+        const [every] = STEPS[this._step];
+        const beat = every * Math.max(1, Math.round(this._refreshRate() / 60));
+        this._beat = ((this._beat ?? -1) + 1) % beat;
+        if (this._beat !== 0)
+            return;
+
+        const fading = this._frames.some(({scenes}) => scenes.length > 1);
+        for (const {scenes} of this._frames) {
+            scenes.forEach((scene, i) => {
+                // While two pictures dissolve, a slow card only moves the new one.
+                if (i === scenes.length - 1 || this._step < 3)
+                    scene.draw(this._flown - scene.since);
+            });
         }
 
-        this._adapt(time);
+        this._afterPicture?.();
+        this._afterPicture = null;
+        const left = this._frames[0].scenes.at(-1).flight.duration - (this._flown - this._takenOff);
+        if (left < LOAD_AHEAD && !this._next) {
+            this._next = this._nextPlace();
+            // One slice of work after each picture keeps the flight smooth.
+            const pause = () => new Promise(resolve => (this._afterPicture = resolve));
+            this._atlas.load(this._next, pause).then(loaded => (this._ready = loaded), e => {
+                if (this._cover)
+                    console.warn(`Nilgiri: the next flight could not be loaded: ${e.message}`);
+            });
+        }
+        if (left < CROSS_FADE / 1000 && this._ready && !fading && !this._landing) {
+            const loaded = this._ready;
+            this._ready = null;
+            this._play(loaded);
+        }
+        this._adapt(beat / this._refreshRate(), fading);
     }
 
-    // If the graphics card cannot keep up, draw a smaller picture. It never
-    // goes back up during a show, so the picture does not flip back and forth.
-    _adapt(time) {
+    // Watches how evenly the pictures arrive. Too slow: take a lighter step at
+    // once. Calm for a while: try a better one, and never again if it fails.
+    // At the start it decides faster, but the graphics card is still waking up
+    // then, so nothing is ruled out for good.
+    _adapt(wanted, fading) {
+        const time = now();
         const gap = time - (this._lastFrame ?? time);
         this._lastFrame = time;
+        if (fading || this._landing || this._drawn < REHEARSAL) {
+            this._gaps = [];
+            return;
+        }
+        const early = this.age < SETTLE;
         this._gaps ??= [];
         this._gaps.push(gap);
-        const spent = this._gaps.reduce((sum, g) => sum + g, 0);
-        if (spent < 1 || this._gaps.length < 4)
+        if (this._gaps.reduce((sum, g) => sum + g, 0) < (early ? 0.3 : 1) || this._gaps.length < 4)
             return;
         // The middle value ignores single hiccups.
         const typical = this._gaps.sort((x, y) => x - y)[this._gaps.length >> 1];
         this._gaps = [];
-        const wanted = 1 / Math.min(60, this._refreshRate());
-        if (typical < wanted * 1.6 || this._level === QUALITY.length - 1)
-            return;
-        const room = QUALITY[this._level] ** 2 * wanted / typical;
-        do
-            this._level++;
-        while (this._level < QUALITY.length - 1 && QUALITY[this._level] ** 2 > room);
-        this._frames.forEach(({scenes}) => scenes.forEach(s => s.setQuality(QUALITY[this._level])));
+
+        if (typical > wanted * 1.4) {
+            this._calm = 0;
+            const room = cost(STEPS[this._step]) * wanted / typical;
+            let step = Math.min(this._step + 1, STEPS.length - 1);
+            if (!early)
+                this._floor = step;
+            while (step < STEPS.length - 1 && cost(STEPS[step]) > room)
+                step++;
+            this._setStep(step);
+        } else if (++this._calm >= CALM && this._step > this._floor) {
+            this._calm = 0;
+            this._setStep(this._step - 1);
+        }
+    }
+
+    _setStep(step) {
+        if (step !== this._step) {
+            this._step = step;
+            this._frames.forEach(({scenes}) => scenes.forEach(s => s.setSize(STEPS[step][1])));
+        }
+        learned.set(`${this._kind}:${this._pixels}`, [this._step, this._floor]);
+    }
+
+    _recall(kind) {
+        this._kind = kind;
+        this._calm = 0;
+        this._gaps = [];
+        const known = learned.get(`${kind}:${this._pixels}`);
+        this._floor = known ? known[1] : 0;
+        if (known)
+            this._step = known[0];
     }
 
     _refreshRate() {
@@ -267,16 +394,20 @@ class Show {
             style_class: 'nilgiri-saver-clock', opacity: 0,
             layout_manager: new Clutter.BoxLayout({orientation: Clutter.Orientation.VERTICAL}),
         });
-        this._time = new St.Label({style_class: 'nilgiri-saver-time'});
-        this._date = new St.Label({style_class: 'nilgiri-saver-date'});
-        this._clock.add_child(this._time);
+        this._date = new St.Label({style_class: 'nilgiri-saver-date', x_align: Clutter.ActorAlign.CENTER});
+        this._time = new St.Label({style_class: 'nilgiri-saver-time', x_align: Clutter.ActorAlign.CENTER});
+        // The text grows with the screen, like on a phone or a wall clock.
+        const size = primary.monitor.height / 1080;
+        this._date.style = `font-size: ${Math.round(27 * size)}px;`;
+        this._time.style = `font-size: ${Math.round(128 * size)}px;`;
+        this._time.translation_y = Math.round(-14 * size);
         this._clock.add_child(this._date);
-        this._across = new Clutter.AlignConstraint({source: primary.frame, align_axis: Clutter.AlignAxis.X_AXIS, factor: 0.05});
-        this._down = new Clutter.AlignConstraint({source: primary.frame, align_axis: Clutter.AlignAxis.Y_AXIS, factor: 0.93});
+        this._clock.add_child(this._time);
+        this._across = new Clutter.AlignConstraint({source: primary.frame, align_axis: Clutter.AlignAxis.X_AXIS, factor: 0.5});
+        this._down = new Clutter.AlignConstraint({source: primary.frame, align_axis: Clutter.AlignAxis.Y_AXIS, factor: 0.07});
         this._clock.add_constraint(this._across);
         this._clock.add_constraint(this._down);
         primary.frame.add_child(this._clock);
-        this._clock.ease({opacity: 255, delay: 1400, duration: 1600, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
 
         const twelve = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'}).get_string('clock-format') === '12h';
         const update = () => {
@@ -284,8 +415,8 @@ class Show {
             this._time.text = time.format(twelve ? '%-I:%M' : '%H:%M');
             this._date.text = time.format('%A, %-d %B');
             // Moves a little every minute so nothing burns into the screen.
-            this._across.factor = 0.05 + 0.008 * Math.sin(time.get_minute() * 1.9);
-            this._down.factor = 0.93 - 0.010 * Math.cos(time.get_minute() * 1.3);
+            this._across.factor = 0.5 + 0.004 * Math.sin(time.get_minute() * 1.9);
+            this._down.factor = 0.07 + 0.006 * Math.cos(time.get_minute() * 1.3);
         };
         update();
         this._clockTimer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 1, () => {
@@ -381,6 +512,7 @@ class Show {
     fadeOut() {
         this.release();
         this._showCursor();
+        this._landing = true;
         const cover = this._cover;
         cover.reactive = false;
         cover.remove_all_transitions();
@@ -393,8 +525,16 @@ class Show {
     }
 
     destroy() {
-        if (!this._cover)
-            return;
+        if (this._timer)
+            GLib.source_remove(this._timer);
+        this._timer = 0;
+        if (this._cover)
+            this._takeDown();
+        this._first = this._ready = this._afterPicture = null;
+        this._atlas.destroy();
+    }
+
+    _takeDown() {
         this.release();
         this._showCursor();
         if (this._leaving)
@@ -407,6 +547,7 @@ class Show {
         this._timeline = null;
         this._cover.destroy();
         this._cover = null;
+        this._frames = [];
     }
 }
 
@@ -516,25 +657,34 @@ export class Saver {
         if (!scene)
             return;
         this._settings.set_string('preview', '');
-        if (!this._show && (scene === 'shuffle' || SCENES.includes(scene)))
+        if (!this._show && (scene === 'shuffle' || Atlas.names.includes(scene)))
             this._begin(scene, false);
     }
 
-    _begin(scene, idle) {
+    async _begin(scene, idle) {
         const show = new Show(this._extension, {
             scene,
             clock: this._settings.get_boolean('saver-clock'),
             onInput: () => this._wake(),
         });
-        try {
-            show.start();
-        } catch (e) {
-            show.destroy();
-            console.warn(`Nilgiri: the screensaver could not start: ${e.message}\n${e.stack}`);
-            return;
-        }
         this._show = show;
         this._fromIdle = idle;
+        // Until the show is visible, any input simply calls it off.
+        if (idle)
+            this._back = this._idle.add_user_active_watch(() => this._end({fade: false}));
+        try {
+            await show.prepare();
+            if (this._show !== show)
+                return;
+            this._stopWatchingUser();
+            show.start();
+        } catch (e) {
+            if (this._show === show) {
+                this._end({fade: false});
+                console.warn(`Nilgiri: the screensaver could not start: ${e.message}\n${e.stack}`);
+            }
+            return;
+        }
         if (!idle)
             return;
 
@@ -548,6 +698,12 @@ export class Saver {
                 return GLib.SOURCE_REMOVE;
             });
         }
+    }
+
+    _stopWatchingUser() {
+        if (this._back)
+            this._idle?.remove_watch(this._back);
+        this._back = 0;
     }
 
     get _lockEnabled() {
@@ -593,6 +749,7 @@ export class Saver {
     }
 
     _end({fade}) {
+        this._stopWatchingUser();
         if (this._limit)
             GLib.source_remove(this._limit);
         this._limit = 0;

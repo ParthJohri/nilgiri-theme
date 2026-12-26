@@ -12,16 +12,18 @@
 
 **File:** the zip from GitHub (Code, then Download ZIP)
 
-**Tags:** ubuntu, gnome, gtk4, libadwaita, gnome-shell, icons, light, dark, dock, glass, blur, screensaver, blue, minimal
+**Tags:** ubuntu, gnome, gtk4, libadwaita, gnome-shell, icons, light, dark, dock, glass, blur, screensaver, aerial, blue, minimal
 
 **Description:**
 
 A calm desktop theme for Ubuntu, named after the Blue Mountains of south India.
 
 Window buttons sit on the left and a glass dock floats at the bottom. The top bar,
-menus and notifications are glass too, with a slider from solid to clear. Four
-animated screensavers are included: a flight over the hills that lifts off from your
-wallpaper, monsoon rain on a window, fireflies over a lake, and drifting silk.
+menus and notifications are glass too, with a slider from solid to clear.
+
+When you step away, the wallpaper takes off. The screensavers fly over real places,
+drawn live from satellite pictures and measured heights: the Nilgiri Hills at sunrise,
+Kanchenjunga, the coral atolls of the Maldives, and India at night seen from space.
 
 Apps, top bar, dock and wallpaper all follow Ubuntu's Dark Style switch. Comes with
 original app and folder icons, the Inter typeface, and matching text editor and

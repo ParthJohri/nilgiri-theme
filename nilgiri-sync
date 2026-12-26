@@ -7,7 +7,13 @@ GTK4=${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0
 UI=org.gnome.desktop.interface
 PIDFILE=$DATA/nilgiri/sync.pid
 
-if [ -s "$PIDFILE" ] && grep -qs nilgiri-sync "/proc/$(cat "$PIDFILE")/cmdline"; then exit 0; fi
+# One copy is enough. The newest wins, so a leftover from an earlier login cannot
+# get in the way.
+old=$(cat "$PIDFILE" 2>/dev/null)
+if [ -n "$old" ] && [ "$old" != $$ ] && grep -qs nilgiri-sync "/proc/$old/cmdline"; then
+  pkill -P "$old"
+  kill "$old" 2>/dev/null
+fi
 echo $$ > "$PIDFILE"
 
 apply() {

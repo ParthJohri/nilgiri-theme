@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0
+
+- New screensavers: flights over four real places, drawn live from satellite pictures
+  and measured heights. Nilgiri Hills, Kanchenjunga, Coral Atolls and India at Night
+  replace the four drawn scenes.
+- New wallpapers: the real Nilgiri Hills at sunrise, and by moonlight in dark mode.
+  The screensaver takes off from exactly this view.
+- The clock sits at the top and grows with the screen
+- The picture adapts to the speed of the computer while it is still fading in
+- Fixed: switching between light and dark could stop working if a helper from an
+  earlier login was still running
+- The download grew from 3 MB to about 35 MB
+
 ## 0.1.0
 
 First release.

@@ -1,4 +1,4 @@
-/* Nilgiri 0.1.0 - GTK 4 and libadwaita apps before GTK 4.20 (Ubuntu 24.04), light
+/* Nilgiri 0.2.0 - GTK 4 and libadwaita apps before GTK 4.20 (Ubuntu 24.04), light
  * Built from src/ by build.py. install.sh copies this to ~/.config/gtk-4.0/nilgiri.css
  * and imports it from gtk.css. */
 @define-color accent_bg_color #2F6DB5;

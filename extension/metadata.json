@@ -1,8 +1,8 @@
 {
   "uuid": "nilgiri@parthjohri.github.io",
   "name": "Nilgiri Glass and Screensavers",
-  "description": "Real blurred glass for the dock, top bar and menus, and four animated screensavers. Made for the Nilgiri theme, works with others too.",
-  "version-name": "0.1.0",
+  "description": "Real blurred glass for the dock, top bar and menus, and screensavers that fly over real places. Made for the Nilgiri theme, works with others too.",
+  "version-name": "0.2.0",
   "shell-version": ["46", "50", "51"],
   "settings-schema": "org.gnome.shell.extensions.nilgiri",
   "gettext-domain": "nilgiri",
