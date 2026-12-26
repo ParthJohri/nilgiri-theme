@@ -129,3 +129,5 @@ The bundled [Inter](https://github.com/rsms/inter) typeface keeps its own
 
 The scenes use public data from Copernicus Sentinel-2, USGS, NASA, NOAA, the Earth
 Observation Group and the World Bank. [Full credits](extension/scenes/CREDITS.md).
+
+The idea and direction are by Parth Johri, and the code was written with AI (Claude).
